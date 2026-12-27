@@ -124,6 +124,33 @@
     });
   }
 
+  /* ---------- Ventanas: galerías y video ---------- */
+
+  document.querySelectorAll('[data-abre]').forEach((boton) => {
+    boton.addEventListener('click', () => {
+      const ventana = document.getElementById(boton.dataset.abre);
+      ventana.showModal();
+      // Si el navegador no deja arrancar solo, quedan los controles.
+      ventana.querySelector('video')?.play().catch(() => {});
+    });
+  });
+
+  document.querySelectorAll('.ventana').forEach((ventana) => {
+    // El contenido cubre toda la ventana: un clic en ella misma es un clic fuera.
+    ventana.addEventListener('click', (evento) => {
+      if (evento.target === ventana) ventana.close();
+    });
+    ventana.addEventListener('close', () => ventana.querySelector('video')?.pause());
+  });
+
+  document.querySelectorAll('.captura button').forEach((boton) => {
+    boton.addEventListener('click', () => {
+      const ampliada = boton.parentElement.classList.toggle('esta-ampliada');
+      boton.setAttribute('aria-pressed', String(ampliada));
+      boton.scrollIntoView({ block: 'nearest', inline: 'start' });
+    });
+  });
+
   /* ---------- Año en el pie ---------- */
 
   const anio = document.getElementById('anio');
