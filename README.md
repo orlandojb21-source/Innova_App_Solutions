@@ -8,11 +8,12 @@ Innova App Solutions/
 │
 ├── web/            ← LA PÁGINA WEB PÚBLICA  (innovaapps.app)
 │   ├── index.html          la página completa
+│   ├── privacidad.html     política de privacidad (enlazada en el pie)
 │   ├── css/styles.css      todos los estilos
 │   ├── js/main.js          menú móvil, portada rotativa, galerías, video e instalación
 │   ├── js/temporada.js     viste al robot según la fecha
 │   ├── img/                logo, íconos e imagen para compartir
-│   │   ├── escenas/        los cinco negocios de la portada
+│   │   ├── escenas/        los cinco negocios de la portada y la terapista
 │   │   ├── robot/          el robot con cada disfraz
 │   │   └── demos/          capturas de los sistemas para clínicas
 │   ├── video/              el video corto
@@ -114,6 +115,10 @@ Si algún día cambian, hay que actualizarlos en estos archivos:
 | Dominio | `innovaapps.app` | `index.html`, `robots.txt`, `sitemap.xml` |
 | WhatsApp | `50767604043` | `index.html` (todos los enlaces `wa.me`) |
 | Correo | `info@innovaapps.app` | `index.html` (enlace `mailto` y datos para Google) |
+
+La página legal `web/privacidad.html` también lleva el WhatsApp y el correo. Hay que
+actualizarla, con su fecha, si la web empieza a usar formularios, Analytics, Pixel u
+otro servicio que reciba datos de los visitantes.
 
 La **imagen de vista previa**, la que se ve al compartir el enlace por WhatsApp o
 Facebook, es `web/img/og-innovaapps.jpg` (1200×630 px). WhatsApp y Facebook guardan

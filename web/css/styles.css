@@ -372,13 +372,11 @@ a:hover { color: #8fe9f7; }
 
 .proyecto { border-radius: var(--radio); background: var(--tarjeta); overflow: hidden; }
 .proyecto__imagen {
-  display: grid;
-  place-items: center;
+  display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   object-position: 88% 50%;
-  background: var(--celeste);
 }
 .proyecto__cuerpo { padding: 28px 32px 24px; }
 .proyecto__titulo { font-size: 30px; line-height: 1.2; }
@@ -546,6 +544,15 @@ a:hover { color: #8fe9f7; }
 .pie__enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
 .pie__enlaces a { display: inline-flex; align-items: center; min-height: 44px; color: var(--texto); }
 
+/* ---------- Página de texto (política de privacidad) ---------- */
+
+.documento { max-width: 800px; padding-block: 56px 80px; }
+.documento h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.05; letter-spacing: -0.02em; }
+.documento h2 { margin: 40px 0 12px; font-size: 24px; line-height: 1.2; }
+.documento p + p, .documento ul + p { margin-top: 14px; }
+.documento ul { display: grid; gap: 10px; margin-top: 14px; padding-left: 22px; list-style: disc; }
+.documento p a, .documento li a { text-decoration: underline; text-underline-offset: 3px; }
+
 /* ---------- Ventanas (galerías) ---------- */
 
 .ventana {
@@ -606,9 +613,20 @@ a:hover { color: #8fe9f7; }
 @media (max-width: 820px) {
   .seccion { padding-top: 72px; }
   .seccion__titulo { margin-bottom: 32px; }
-  .rejilla, .sistemas, .capturas { grid-template-columns: 1fr; }
-  .sistema { font-size: 30px; }
-  .proyecto__imagen { aspect-ratio: 16 / 10; }
+  .rejilla, .capturas { grid-template-columns: 1fr; }
+  .cinta { padding: 32px 0 8px; }
+  .cinta__franja { padding: 12px 0; }
+  .cinta__pista p { font-size: 22px; }
+  .sistemas { gap: 12px; }
+  .sistema { gap: 16px; padding: 18px 0 0 18px; border-radius: 22px; font-size: clamp(17px, 4.6vw, 26px); }
+  .sistema img { border-radius: 12px 0 0 0; }
+  /* Imagen a la izquierda y texto a la derecha. */
+  .proyectos { gap: 12px; }
+  .proyecto { display: flex; align-items: center; border-radius: 22px; }
+  .proyecto__imagen { flex: none; align-self: stretch; width: 38%; height: auto; aspect-ratio: 1; }
+  .proyecto__cuerpo { min-width: 0; padding: 10px 14px; font-size: 15px; line-height: 1.4; }
+  .proyecto__titulo { font-size: 20px; }
+  .proyecto__enlace { font-size: 14px; }
   .cierre { flex-direction: column; align-items: flex-start; }
 }
 
