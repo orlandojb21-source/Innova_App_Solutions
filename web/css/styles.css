@@ -473,18 +473,40 @@ a:hover { color: #8fe9f7; }
 /* ---------- Robot fijo ---------- */
 
 /* Por debajo del encabezado (50), para no tapar el menú móvil abierto. */
-.mascota { position: fixed; right: 10px; bottom: 10px; z-index: 15; width: 92px; }
+.acompanante {
+  position: fixed;
+  right: 0;
+  bottom: 10px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 108px;
+}
 .mascota img { display: block; width: 100%; height: auto; }
 
-@media (min-width: 1000px) { .mascota { width: 128px; } }
+/* Oculta arriba del todo, pero guarda su lugar para que el robot no se mueva. */
+.subir {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 24px;
+  background: var(--celeste);
+  color: var(--oscuro);
+  margin-right: 8%; /* el cuerpo del robot no está al centro de su imagen */
+  visibility: hidden;
+}
+.subir:hover { background: #8fe9f7; color: var(--oscuro); }
+.encabezado.esta-desplazado ~ .acompanante .subir { visibility: visible; }
 
-/* Con margen libre a la derecha, el robot lo ocupa y queda a media altura. */
+@media (min-width: 1000px) { .acompanante { width: 160px; } }
+
+/* Con margen libre a la derecha, el robot lo ocupa y queda a media altura.
+   Los 30px de más caen en el borde transparente de la imagen. */
 @media (min-width: 1720px) {
-  .mascota {
-    --margen: calc((100vw - 1376px) / 2);
-    --ancho: min(250px, calc(var(--margen) - 20px));
-    width: var(--ancho);
-    right: calc((var(--margen) - var(--ancho)) / 2 - 6px);
+  .acompanante {
+    width: min(310px, calc((100vw - 1376px) / 2 + 30px));
     bottom: auto;
     top: 50%;
     transform: translateY(-50%);
@@ -505,7 +527,7 @@ a:hover { color: #8fe9f7; }
   text-align: center;
 }
 /* Al llegar al final, el robot no debe quedar sobre el pie. */
-@media (max-width: 999px) { .pie { padding-bottom: 116px; } }
+@media (max-width: 999px) { .pie { padding-bottom: 184px; } }
 .pie__nombre { color: var(--claro); font: 700 30px/1.3 var(--fuente-titulo); }
 .pie__enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
 .pie__enlaces a { display: inline-flex; align-items: center; min-height: 44px; color: var(--texto); }
@@ -636,7 +658,7 @@ a:hover { color: #8fe9f7; }
 .oficina__pausa.esta-reproduciendo .oficina__icono-pausa { display: inline; }
 
 @media (min-width: 1720px) {
-  .oficina__pausa { left: auto; right: 18px; }
+  .oficina__pausa { left: auto; right: 40px; }
 }
 
 /* En celular queda solo el video: ya termina con la oficina y el logo. */

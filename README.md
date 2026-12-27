@@ -125,7 +125,7 @@ y actualizar la etiqueta `og:image`.
 ## El robot cambia según la temporada
 
 `web/js/temporada.js` elige la imagen del robot con la fecha de Panamá. El robot
-queda fijo en la pantalla durante todo el recorrido y al tocarlo abre WhatsApp:
+queda fijo en la pantalla durante todo el recorrido y al tocarlo abre WhatsApp; la flecha de abajo vuelve al inicio:
 
 | Temporada | Fechas | Imagen en `web/img/robot/` |
 |---|---|---|
