@@ -9,8 +9,13 @@ Innova App Solutions/
 ├── web/            ← LA PÁGINA WEB PÚBLICA  (innovaapps.app)
 │   ├── index.html          la página completa
 │   ├── css/styles.css      todos los estilos
-│   ├── js/main.js          menú móvil, instalación y detalles
-│   ├── img/                logo, íconos y foto de portada
+│   ├── js/main.js          menú móvil, portada rotativa, ventanas e instalación
+│   ├── js/temporada.js     viste al robot según la fecha
+│   ├── img/                logo, íconos e imagen para compartir
+│   │   ├── escenas/        los cuatro negocios de la portada
+│   │   ├── robot/          el robot con cada disfraz
+│   │   └── demos/          capturas de los sistemas para clínicas
+│   ├── video/              el video corto
 │   ├── sw.js               permite instalarla y usarla sin internet
 │   ├── site.webmanifest    nombre e íconos de la aplicación instalada
 │   ├── robots.txt          permiso para que Google la indexe
@@ -107,19 +112,40 @@ Si algún día cambian, hay que actualizarlos en estos archivos:
 | Dato | Valor actual | Archivos |
 |---|---|---|
 | Dominio | `innovaapps.app` | `index.html`, `robots.txt`, `sitemap.xml` |
-| WhatsApp | `50767604043` | `index.html` (enlace `wa.me`) |
+| WhatsApp | `50767604043` | `index.html` (todos los enlaces `wa.me`) |
 | Correo | `info@innovaapps.app` | `index.html` (enlace `mailto` y datos para Google) |
 
-Falta una **imagen de vista previa**: la que se ve al compartir el enlace por WhatsApp
-o Facebook. Hoy usa el logo cuadrado, que funciona pero se ve pequeño. Lo ideal es una
-imagen de 1200×630 px guardada en `web/img/` y apuntar ahí la etiqueta `og:image`.
+La **imagen de vista previa**, la que se ve al compartir el enlace por WhatsApp o
+Facebook, es `web/img/og-innovaapps.jpg` (1200×630 px). WhatsApp y Facebook guardan
+la anterior por un tiempo: si se cambia, conviene hacerlo con otro nombre de archivo
+y actualizar la etiqueta `og:image`.
+
+---
+
+## El robot cambia según la temporada
+
+`web/js/temporada.js` elige la imagen del robot del cierre con la fecha de Panamá:
+
+| Temporada | Fechas | Imagen en `web/img/robot/` |
+|---|---|---|
+| Año Nuevo | 27 de diciembre a 6 de enero | `anio.webp` |
+| San Valentín | 1 a 14 de febrero | `amor.webp` |
+| Fiestas Patrias | 1 a 30 de noviembre | `patrias.webp` |
+| Navidad | 1 a 26 de diciembre | `navidad.webp` |
+| Resto del año | — | `base.webp` |
+
+Para agregar una temporada: guarda la imagen ahí, de 795×840 px y con fondo
+transparente, y agrega una línea a la lista al inicio del archivo.
+
+Para ver un disfraz sin esperar la fecha: `innovaapps.app/?temporada=navidad`
+(también `anio`, `amor`, `patrias` y `base`).
 
 ---
 
 ## La web es una PWA instalable
 
 Es a propósito: la propuesta de venta es "hacemos PWAs", así que el sitio es uno.
-La sección *Pruébalo aquí mismo* deja que el visitante la instale y lo compruebe.
+La franja *Esta página es una app* deja que el visitante la instale y lo compruebe.
 
 Tres cosas que conviene no romper:
 
@@ -133,7 +159,7 @@ Tres cosas que conviene no romper:
 
 Los íconos `icon-app-*.png` son solo el monograma, porque el logo completo con el
 texto "INNOVA APP SOLUTIONS" es ilegible a 96px en una pantalla de inicio. El logo
-completo (`icon-512.png`) se conserva para `og:image`, donde sí se ve grande.
+completo (`icon-512.png`) se conserva como archivo de marca.
 
 ---
 

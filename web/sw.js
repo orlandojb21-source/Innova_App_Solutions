@@ -10,7 +10,7 @@
  * ya visitó el sitio seguirá viendo los archivos viejos guardados.
  */
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE_SITIO = `innova-sitio-${VERSION}`;
 const CACHE_FUENTES = `innova-fuentes-${VERSION}`;
 
@@ -19,8 +19,10 @@ const ESENCIALES = [
   './index.html',
   './css/styles.css',
   './js/main.js',
+  './js/temporada.js',
   './site.webmanifest',
-  './img/chica_trabajando.webp',
+  './img/escenas/llantera.webp',
+  './img/robot/base.webp',
   './img/icon-app-192.png',
   './img/icon-app-512.png',
   './img/icon-app-maskable.png',
@@ -53,6 +55,9 @@ self.addEventListener('fetch', (evento) => {
   const peticion = evento.request;
 
   if (peticion.method !== 'GET') return;
+
+  // El navegador pide el video por partes (respuesta 206) y la caché no las admite.
+  if (peticion.destination === 'video' || peticion.headers.has('range')) return;
 
   const url = new URL(peticion.url);
 
