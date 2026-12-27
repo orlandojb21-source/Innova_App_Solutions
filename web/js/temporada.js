@@ -1,4 +1,5 @@
-/* Innova App Solutions — viste al robot (el fijo y el del cierre) según la temporada.
+/* Innova App Solutions — viste según la temporada al robot fijo que
+   acompaña toda la página.
    Para agregar una, basta una línea: nombre de la imagen en img/robot/ y
    fechas "mes-día", ambas incluidas. Puede cruzar el fin de año.
    Para probar: innovaapps.app/?temporada=navidad */
@@ -7,11 +8,14 @@
   'use strict';
 
   const TEMPORADAS = [
-    { imagen: 'anio', desde: '12-27', hasta: '01-06' },
+    { imagen: 'anio', desde: '12-31', hasta: '01-06' },
     { imagen: 'amor', desde: '02-01', hasta: '02-14' },
     { imagen: 'patrias', desde: '11-01', hasta: '11-30' },
-    { imagen: 'navidad', desde: '12-01', hasta: '12-26' },
+    { imagen: 'navidad', desde: '12-01', hasta: '12-30' },
   ];
+
+  const robot = document.getElementById('robot');
+  if (!robot) return;
 
   // El formato sueco da "2026-12-27"; interesa la fecha de Panamá, no la del visitante.
   const hoy = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Panama' }).slice(5);
@@ -27,9 +31,7 @@
 
   if (!imagen || imagen === 'base') return;
 
-  document.querySelectorAll('[data-robot]').forEach((robot) => {
-    const original = robot.src;
-    robot.addEventListener('error', () => { robot.src = original; }, { once: true });
-    robot.src = `img/robot/${imagen}.webp`;
-  });
+  const original = robot.src;
+  robot.addEventListener('error', () => { robot.src = original; }, { once: true });
+  robot.src = `img/robot/${imagen}.webp`;
 })();

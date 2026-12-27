@@ -7,7 +7,7 @@
 <!--
   Datos de contacto (si cambian, hay que actualizarlos en los tres lugares):
   · Dominio  innovaapps.app     → canonical, og:url, og:image, robots.txt, sitemap.xml
-  · WhatsApp 50767604043        → todos los enlaces wa.me (encabezado, portada, galerías y cierre)
+  · WhatsApp 50767604043        → todos los enlaces wa.me (encabezado, portada, galerías, cierre y robot)
   · Correo   info@innovaapps.app → enlace mailto y datos estructurados
 -->
 
@@ -83,23 +83,25 @@
        las escenas van en el mismo orden. js/main.js solo los alterna. -->
   <section class="marco" id="inicio">
     <div class="portada" id="portada">
-      <img class="portada__escena esta-visible" src="img/escenas/llantera.webp" width="1760" height="990" fetchpriority="high" alt="Ilustración: llantas junto a un celular con una app de inventario">
+      <img class="portada__escena esta-visible" src="img/escenas/tienda-ropa.webp" width="1760" height="990" fetchpriority="high" alt="Ilustración: ropa junto a un celular con una app de tienda">
       <img class="portada__escena" data-src="img/escenas/restaurante.webp" width="1760" height="990" alt="">
       <img class="portada__escena" data-src="img/escenas/clinica.webp" width="1760" height="990" alt="">
       <img class="portada__escena" data-src="img/escenas/finca.webp" width="1760" height="990" alt="">
+      <img class="portada__escena" data-src="img/escenas/llantera.webp" width="1760" height="990" alt="">
 
       <h1 class="portada__titulo">
         <span class="solo-lectores">Tu negocio, en una app</span>
-        <span aria-hidden="true">Tu <span id="portada-negocio">llantera</span>,<br>en una app.</span>
+        <span aria-hidden="true">Tu <span id="portada-negocio">tienda</span>,<br>en una app.</span>
       </h1>
 
-      <a class="boton boton--oscuro" id="portada-enlace" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20llantera." target="_blank" rel="noopener">Quiero la mía</a>
+      <a class="boton boton--oscuro" id="portada-enlace" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20tienda%20de%20ropa." target="_blank" rel="noopener">Quiero la mía</a>
 
       <div class="portada__opciones" role="group" aria-label="Elige un negocio">
-        <button class="opcion" type="button" aria-pressed="true" data-negocio="llantera" data-color="#ee9626">Llantera</button>
+        <button class="opcion" type="button" aria-pressed="true" data-negocio="tienda" data-mensaje="tienda de ropa" data-color="#8c5bee">Tienda de ropa</button>
         <button class="opcion" type="button" aria-pressed="false" data-negocio="restaurante" data-color="#ed4931">Restaurante</button>
         <button class="opcion" type="button" aria-pressed="false" data-negocio="clínica" data-color="#14a0b8">Clínica</button>
         <button class="opcion" type="button" aria-pressed="false" data-negocio="finca" data-color="#469b1f">Finca</button>
+        <button class="opcion" type="button" aria-pressed="false" data-negocio="llantera" data-color="#ee9626">Llantera</button>
       </div>
     </div>
   </section>
@@ -256,9 +258,9 @@
         <source media="(min-width: 821px)" srcset="img/oficina-ancha.webp" width="1320" height="890">
         <img src="img/oficina-alta.webp" width="1080" height="1350" loading="lazy" alt="El robot de InnovaApps trabajando en su oficina, con el logo en la pared">
       </picture>
-      <button class="boton oficina__boton" type="button" data-abre="ventana-video">
-        <span class="oficina__play"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2l13 8-13 8z" fill="#fff"/></svg></span>
-        Ver el video
+      <video class="oficina__video" id="video-bucle" src="video/innovaapps.mp4" poster="img/video-portada.webp" width="720" height="1280" preload="none" muted loop playsinline aria-label="Ejemplos de apps para tienda de ropa, restaurante, clínica, finca y llantera"></video>
+      <button class="oficina__pausa" id="video-pausa" type="button" aria-label="Reproducir video">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="oficina__icono-pausa" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="oficina__icono-play" d="M5 2l13 8-13 8z"/></svg>
       </button>
     </div>
   </section>
@@ -277,7 +279,6 @@
   <!-- ====================== CIERRE ====================== -->
   <section class="contenedor cierre" id="contacto">
     <h2 class="cierre__titulo">¿Hacemos<br>la tuya?</h2>
-    <img class="cierre__robot" data-robot src="img/robot/base.webp" width="795" height="840" loading="lazy" alt="El robot de InnovaApps saludando">
     <div class="cierre__contacto">
       <a class="boton boton--verde" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
@@ -289,9 +290,6 @@
   </section>
 
 </main>
-
-<!-- Acompaña todo el recorrido, solo en pantallas anchas. -->
-<img class="robot-fijo" data-robot src="img/robot/base.webp" width="795" height="840" loading="lazy" alt="">
 
 <!-- ====================== PIE ====================== -->
 <footer class="pie">
@@ -305,6 +303,11 @@
   </nav>
   <p>&copy; <span id="anio">2026</span> Innova App Solutions · Panamá</p>
 </footer>
+
+<!-- ====================== ROBOT FIJO ====================== -->
+<a class="mascota" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <img id="robot" src="img/robot/base.webp" width="795" height="840" alt="">
+</a>
 
 <!-- ====================== VENTANAS ====================== -->
 <dialog class="ventana" id="galeria-medica" aria-labelledby="galeria-medica-titulo">
@@ -336,16 +339,6 @@
     </div>
     <a class="boton" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20ver%20el%20sistema%20para%20cl%C3%ADnica%20dental." target="_blank" rel="noopener">Quiero uno así</a>
     <p class="nota">Toca una captura para ampliarla. Capturas con datos ficticios.</p>
-  </div>
-</dialog>
-
-<dialog class="ventana ventana--video" id="ventana-video" aria-label="Video de InnovaApps">
-  <div class="ventana__contenido">
-    <div class="ventana__barra">
-      <img src="img/icon-app-192.png" alt="InnovaApps" width="48" height="48" loading="lazy">
-      <form method="dialog"><button class="ventana__cerrar" type="submit" aria-label="Cerrar"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg></button></form>
-    </div>
-    <video src="video/innovaapps.mp4" poster="img/video-portada.webp" width="720" height="1280" preload="none" controls loop muted playsinline></video>
   </div>
 </dialog>
 

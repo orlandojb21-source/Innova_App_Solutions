@@ -21,7 +21,7 @@ const ESENCIALES = [
   './js/main.js',
   './js/temporada.js',
   './site.webmanifest',
-  './img/escenas/llantera.webp',
+  './img/escenas/tienda-ropa.webp',
   './img/robot/base.webp',
   './img/icon-app-192.png',
   './img/icon-app-512.png',

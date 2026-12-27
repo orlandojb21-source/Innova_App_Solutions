@@ -1,6 +1,6 @@
 /* Innova App Solutions — comportamiento del sitio público.
    Sin dependencias externas: menú móvil, estado del encabezado, portada
-   rotativa, ventanas (galerías y video), año del pie y el bloque de
+   rotativa, galerías, video en bucle, año del pie y el bloque de
    instalación, que es la demostración de qué es una PWA. */
 
 (function () {
@@ -79,11 +79,11 @@
 
     const mostrar = (indice) => {
       actual = indice;
-      const { negocio: nombre, color } = opciones[indice].dataset;
+      const { negocio: nombre, mensaje = nombre, color } = opciones[indice].dataset;
       cargar(escenas[indice]);
       negocio.textContent = nombre;
       portada.style.backgroundColor = color;
-      enlace.href = `${enlace.href.split('?')[0]}?text=${encodeURIComponent(`Hola, InnovaApps. Quiero una app para mi ${nombre}.`)}`;
+      enlace.href = `${enlace.href.split('?')[0]}?text=${encodeURIComponent(`Hola, InnovaApps. Quiero una app para mi ${mensaje}.`)}`;
       escenas.forEach((escena, i) => escena.classList.toggle('esta-visible', i === indice));
       opciones.forEach((opcion, i) => opcion.setAttribute('aria-pressed', String(i === indice)));
     };
@@ -124,14 +124,11 @@
     });
   }
 
-  /* ---------- Ventanas: galerías y video ---------- */
+  /* ---------- Galerías ---------- */
 
   document.querySelectorAll('[data-abre]').forEach((boton) => {
     boton.addEventListener('click', () => {
-      const ventana = document.getElementById(boton.dataset.abre);
-      ventana.showModal();
-      // Si el navegador no deja arrancar solo, quedan los controles.
-      ventana.querySelector('video')?.play().catch(() => {});
+      document.getElementById(boton.dataset.abre).showModal();
     });
   });
 
@@ -140,7 +137,6 @@
     ventana.addEventListener('click', (evento) => {
       if (evento.target === ventana) ventana.close();
     });
-    ventana.addEventListener('close', () => ventana.querySelector('video')?.pause());
   });
 
   document.querySelectorAll('.captura button').forEach((boton) => {
@@ -150,6 +146,39 @@
       boton.scrollIntoView({ block: 'nearest', inline: 'start' });
     });
   });
+
+  /* ---------- Video en bucle ---------- */
+
+  const video = document.getElementById('video-bucle');
+  const botonVideo = document.getElementById('video-pausa');
+
+  if (video && botonVideo) {
+    // El atributo solo no basta: sin esto algunos navegadores bloquean el arranque.
+    video.muted = true;
+
+    let detenido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Si el navegador no lo permite, quedan la portada y el botón "Reproducir".
+    const reproducir = () => video.play().catch(() => {});
+
+    const actualizarBoton = () => {
+      botonVideo.classList.toggle('esta-reproduciendo', !video.paused);
+      botonVideo.setAttribute('aria-label', video.paused ? 'Reproducir video' : 'Pausar video');
+    };
+    video.addEventListener('play', actualizarBoton);
+    video.addEventListener('pause', actualizarBoton);
+
+    botonVideo.addEventListener('click', () => {
+      detenido = !video.paused;
+      if (detenido) video.pause();
+      else reproducir();
+    });
+
+    new IntersectionObserver(([entrada]) => {
+      if (!entrada.isIntersecting) video.pause();
+      else if (!detenido) reproducir();
+    }, { threshold: 0.35 }).observe(video);
+  }
 
   /* ---------- Año en el pie ---------- */
 

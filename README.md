@@ -9,10 +9,10 @@ Innova App Solutions/
 ├── web/            ← LA PÁGINA WEB PÚBLICA  (innovaapps.app)
 │   ├── index.html          la página completa
 │   ├── css/styles.css      todos los estilos
-│   ├── js/main.js          menú móvil, portada rotativa, ventanas e instalación
+│   ├── js/main.js          menú móvil, portada rotativa, galerías, video e instalación
 │   ├── js/temporada.js     viste al robot según la fecha
 │   ├── img/                logo, íconos e imagen para compartir
-│   │   ├── escenas/        los cuatro negocios de la portada
+│   │   ├── escenas/        los cinco negocios de la portada
 │   │   ├── robot/          el robot con cada disfraz
 │   │   └── demos/          capturas de los sistemas para clínicas
 │   ├── video/              el video corto
@@ -124,15 +124,15 @@ y actualizar la etiqueta `og:image`.
 
 ## El robot cambia según la temporada
 
-`web/js/temporada.js` elige la imagen del robot con la fecha de Panamá. En pantallas
-de 1500 px o más el robot queda fijo a la derecha; en las demás sale en el cierre:
+`web/js/temporada.js` elige la imagen del robot con la fecha de Panamá. El robot
+queda fijo en la pantalla durante todo el recorrido y al tocarlo abre WhatsApp:
 
 | Temporada | Fechas | Imagen en `web/img/robot/` |
 |---|---|---|
-| Año Nuevo | 27 de diciembre a 6 de enero | `anio.webp` |
+| Año Nuevo | 31 de diciembre a 6 de enero | `anio.webp` |
 | San Valentín | 1 a 14 de febrero | `amor.webp` |
 | Fiestas Patrias | 1 a 30 de noviembre | `patrias.webp` |
-| Navidad | 1 a 26 de diciembre | `navidad.webp` |
+| Navidad | 1 a 30 de diciembre | `navidad.webp` |
 | Resto del año | — | `base.webp` |
 
 Para agregar una temporada: guarda la imagen ahí, de 795×840 px y con fondo
