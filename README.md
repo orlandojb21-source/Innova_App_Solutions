@@ -124,7 +124,8 @@ y actualizar la etiqueta `og:image`.
 
 ## El robot cambia según la temporada
 
-`web/js/temporada.js` elige la imagen del robot del cierre con la fecha de Panamá:
+`web/js/temporada.js` elige la imagen del robot con la fecha de Panamá. En pantallas
+de 1500 px o más el robot queda fijo a la derecha; en las demás sale en el cierre:
 
 | Temporada | Fechas | Imagen en `web/img/robot/` |
 |---|---|---|

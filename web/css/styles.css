@@ -456,6 +456,26 @@ a:hover { color: #8fe9f7; }
 .cierre__contacto { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .cierre__correo { display: inline-flex; align-items: center; min-height: 44px; }
 
+/* ---------- Robot fijo a la derecha ----------
+   Aparece cuando el margen junto al contenido (1240px) le deja espacio.
+   Ahí reemplaza al del cierre, para no mostrar dos robots juntos. */
+
+.robot-fijo { display: none; }
+
+@media (min-width: 1500px) {
+  .robot-fijo {
+    position: fixed;
+    top: 50%;
+    right: 8px;
+    z-index: 40;
+    display: block;
+    width: min(240px, calc((100vw - 1240px) / 2 - 20px));
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+  .cierre__robot { display: none; }
+}
+
 /* ---------- Pie ---------- */
 
 .pie {
