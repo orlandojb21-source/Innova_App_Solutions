@@ -1,6 +1,7 @@
 /* Innova App Solutions — comportamiento del sitio público.
-   Sin dependencias externas: menú móvil, estado del encabezado, año del pie
-   y el bloque de instalación, que es la demostración de qué es una PWA. */
+   Sin dependencias externas: menú móvil, estado del encabezado, portada
+   rotativa, ventanas (galerías y video), año del pie y el bloque de
+   instalación, que es la demostración de qué es una PWA. */
 
 (function () {
   'use strict';
@@ -51,6 +52,76 @@
     };
     actualizarEncabezado();
     window.addEventListener('scroll', actualizarEncabezado, { passive: true });
+  }
+
+  /* ---------- Portada rotativa ---------- */
+
+  const portada = document.getElementById('portada');
+
+  if (portada) {
+    const escenas = [...portada.querySelectorAll('.portada__escena')];
+    const opciones = [...portada.querySelectorAll('.opcion')];
+    const negocio = document.getElementById('portada-negocio');
+    const enlace = document.getElementById('portada-enlace');
+    const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let actual = 0;
+    let reloj;
+    let conRaton = false;
+    let conTeclado = false;
+
+    const cargar = (escena) => {
+      if (escena.dataset.src) {
+        escena.src = escena.dataset.src;
+        delete escena.dataset.src;
+      }
+    };
+
+    const mostrar = (indice) => {
+      actual = indice;
+      const { negocio: nombre, color } = opciones[indice].dataset;
+      cargar(escenas[indice]);
+      negocio.textContent = nombre;
+      portada.style.backgroundColor = color;
+      enlace.href = `${enlace.href.split('?')[0]}?text=${encodeURIComponent(`Hola, InnovaApps. Quiero una app para mi ${nombre}.`)}`;
+      escenas.forEach((escena, i) => escena.classList.toggle('esta-visible', i === indice));
+      opciones.forEach((opcion, i) => opcion.setAttribute('aria-pressed', String(i === indice)));
+    };
+
+    const reiniciar = () => {
+      clearTimeout(reloj);
+      if (conRaton || conTeclado || document.hidden || sinMovimiento.matches) return;
+      reloj = setTimeout(() => {
+        const siguiente = (actual + 1) % escenas.length;
+        // Si la imagen aún no llegó, espera otra vuelta en vez de mostrar un hueco.
+        if (escenas[siguiente].naturalWidth) mostrar(siguiente);
+        reiniciar();
+      }, 3800);
+    };
+
+    opciones.forEach((opcion, i) => opcion.addEventListener('click', () => {
+      mostrar(i);
+      reiniciar();
+    }));
+
+    // Solo cuentan el ratón y el teclado: tras un toque en el celular debe seguir rotando.
+    portada.addEventListener('pointerenter', (evento) => {
+      conRaton = evento.pointerType === 'mouse';
+      reiniciar();
+    });
+    portada.addEventListener('pointerleave', () => { conRaton = false; reiniciar(); });
+    portada.addEventListener('focusin', (evento) => {
+      conTeclado = evento.target.matches(':focus-visible');
+      reiniciar();
+    });
+    portada.addEventListener('focusout', () => { conTeclado = false; reiniciar(); });
+    document.addEventListener('visibilitychange', reiniciar);
+    sinMovimiento.addEventListener('change', reiniciar);
+
+    window.addEventListener('load', () => {
+      escenas.forEach(cargar);
+      reiniciar();
+    });
   }
 
   /* ---------- Año en el pie ---------- */

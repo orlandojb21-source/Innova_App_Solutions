@@ -7,7 +7,7 @@
 <!--
   Datos de contacto (si cambian, hay que actualizarlos en los tres lugares):
   · Dominio  innovaapps.app     → canonical, og:url, og:image, robots.txt, sitemap.xml
-  · WhatsApp 50767604043        → enlace wa.me de la sección Contacto
+  · WhatsApp 50767604043        → todos los enlaces wa.me (encabezado, portada, galerías y cierre)
   · Correo   info@innovaapps.app → enlace mailto y datos estructurados
 -->
 
@@ -31,7 +31,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 
 <script type="application/ld+json">
@@ -53,139 +53,51 @@
 
 <!-- ====================== ENCABEZADO ====================== -->
 <header class="encabezado" id="encabezado">
-  <div class="contenedor encabezado__barra">
-
+  <div class="encabezado__barra">
     <a class="marca" href="#inicio">
-      <svg width="38" height="38" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Innova App Solutions">
-        <defs>
-          <linearGradient id="marcaFondo" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#16294a"/><stop offset="1" stop-color="#050d1c"/>
-          </linearGradient>
-          <linearGradient id="marcaTrazo" x1="20" y1="24" x2="105" y2="95" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#2f8fef"/><stop offset="0.55" stop-color="#22d3ee"/><stop offset="1" stop-color="#43a047"/>
-          </linearGradient>
-          <linearGradient id="marcaVerde" x1="54" y1="74" x2="90" y2="94" gradientUnits="userSpaceOnUse">
-            <stop stop-color="#43a047"/><stop offset="1" stop-color="#7cb342"/>
-          </linearGradient>
-        </defs>
-        <rect width="120" height="120" rx="30" fill="url(#marcaFondo)"/>
-        <circle cx="37" cy="30" r="8.5" fill="#22d3ee"/>
-        <path d="M30 45 L44 45 L34 93 L20 93 Z" fill="url(#marcaTrazo)"/>
-        <path d="M62 24 L78 24 L101 93 L85 93 L70 43 L55 93 L39 93 Z" fill="url(#marcaTrazo)"/>
-        <path d="M62 75 L78 75 L85 93 L55 93 Z" fill="url(#marcaVerde)"/>
-      </svg>
-      <span class="marca__texto">
-        <span class="marca__nombre">Innova</span>
-        <span class="marca__bajada">App Solutions</span>
-      </span>
+      <img src="img/icon-app-192.png" alt="" width="52" height="52">
+      InnovaApps
     </a>
 
-    <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="navegacion" aria-label="Abrir menú">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        <path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>
-      </svg>
-    </button>
-
     <nav class="navegacion" id="navegacion" aria-label="Navegación principal">
+      <a class="navegacion__enlace" href="#demos">Trabajos</a>
       <a class="navegacion__enlace" href="#servicios">Servicios</a>
-      <a class="navegacion__enlace" href="#proceso">Proceso</a>
-      <a class="navegacion__enlace" href="#proyectos">Proyectos</a>
-      <a class="navegacion__enlace" href="#demos">Sistemas</a>
-      <a class="navegacion__enlace" href="#contacto">Contacto</a>
-      <a class="boton boton--nav" href="#contacto">Cotizar proyecto</a>
+      <a class="navegacion__enlace" href="#proceso">Cómo funciona</a>
+      <a class="navegacion__enlace" href="#video">Video</a>
     </nav>
 
+    <a class="boton boton--nav" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">Escríbenos</a>
+
+    <button class="menu-boton" id="menu-boton" type="button" aria-expanded="false" aria-controls="navegacion" aria-label="Abrir menú">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </header>
 
 <main id="contenido">
 
-  <!-- ====================== HERO ====================== -->
-  <section class="hero" id="inicio">
-    <div class="fondo-hero" aria-hidden="true">
-      <span class="fondo-hero__brillo"></span>
-      <span class="fondo-hero__malla"></span>
-    </div>
+  <!-- ====================== PORTADA ======================
+       Los negocios se definen aquí: cada botón lleva su nombre y su color, y
+       las escenas van en el mismo orden. js/main.js solo los alterna. -->
+  <section class="marco" id="inicio">
+    <div class="portada" id="portada">
+      <img class="portada__escena esta-visible" src="img/escenas/llantera.webp" width="1760" height="990" fetchpriority="high" alt="Ilustración: llantas junto a un celular con una app de inventario">
+      <img class="portada__escena" data-src="img/escenas/restaurante.webp" width="1760" height="990" alt="">
+      <img class="portada__escena" data-src="img/escenas/clinica.webp" width="1760" height="990" alt="">
+      <img class="portada__escena" data-src="img/escenas/finca.webp" width="1760" height="990" alt="">
 
-    <div class="contenedor hero__inner">
-      <div class="hero__texto">
-        <p class="etiqueta">
-          <span class="etiqueta__punto" aria-hidden="true"></span>
-          Desarrollo de software a la medida · Panamá
-        </p>
+      <h1 class="portada__titulo">
+        <span class="solo-lectores">Tu negocio, en una app</span>
+        <span aria-hidden="true">Tu <span id="portada-negocio">llantera</span>,<br>en una app.</span>
+      </h1>
 
-        <h1 class="hero__titulo">
-          <span class="texto-degradado">El software se adapta a tu empresa,</span>
-          no tu empresa al software.
-        </h1>
+      <a class="boton boton--oscuro" id="portada-enlace" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20llantera." target="_blank" rel="noopener">Quiero la mía</a>
 
-        <p class="hero__bajada">
-          Diseñamos y construimos aplicaciones PWA, sistemas ERP y plataformas SaaS a la medida.
-          Sin plantillas genéricas, sin módulos que nunca vas a usar.
-        </p>
-
-        <div class="hero__acciones">
-          <a class="boton boton--principal" href="#contacto">Solicitar cotización</a>
-          <a class="boton boton--borde" href="#proyectos">Ver proyectos</a>
-        </div>
-
-        <p class="hero__nota">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#43a047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 L9 17 L4 12"/></svg>
-          Cotización con alcance cerrado, sin sorpresas en la factura
-        </p>
-      </div>
-
-      <figure class="hero__foto">
-        <img src="img/chica_trabajando.webp" width="1264" height="843"
-             alt="Desarrolladora trabajando frente a dos monitores con código">
-      </figure>
-    </div>
-
-    <!-- Maqueta decorativa de un panel de gestión -->
-    <div class="contenedor maqueta" aria-hidden="true">
-      <div class="maqueta__ventana">
-        <div class="maqueta__barra">
-          <span class="maqueta__punto"></span>
-          <span class="maqueta__punto"></span>
-          <span class="maqueta__punto"></span>
-          <span class="maqueta__url">panel.tuempresa.com</span>
-        </div>
-        <div class="maqueta__cuerpo">
-          <div class="maqueta__lateral">
-            <span class="maqueta__titulo-falso"></span>
-            <span class="maqueta__item maqueta__item--activo"></span>
-            <span class="maqueta__item"></span>
-            <span class="maqueta__item"></span>
-            <span class="maqueta__item"></span>
-            <span class="maqueta__item"></span>
-          </div>
-          <div class="maqueta__panel">
-            <div class="maqueta__tarjetas">
-              <div class="maqueta__tarjeta">
-                <span class="maqueta__etiqueta-falsa" style="width: 52px;"></span>
-                <span class="maqueta__cifra-falsa maqueta__cifra-falsa--azul" style="width: 84px;"></span>
-              </div>
-              <div class="maqueta__tarjeta">
-                <span class="maqueta__etiqueta-falsa" style="width: 44px;"></span>
-                <span class="maqueta__cifra-falsa" style="width: 70px;"></span>
-              </div>
-              <div class="maqueta__tarjeta">
-                <span class="maqueta__etiqueta-falsa" style="width: 60px;"></span>
-                <span class="maqueta__cifra-falsa maqueta__cifra-falsa--verde" style="width: 62px;"></span>
-              </div>
-            </div>
-            <div class="maqueta__grafica">
-              <span class="maqueta__barra-grafica" style="height: 34%;"></span>
-              <span class="maqueta__barra-grafica" style="height: 56%;"></span>
-              <span class="maqueta__barra-grafica" style="height: 44%;"></span>
-              <span class="maqueta__barra-grafica maqueta__barra-grafica--azul" style="height: 78%;"></span>
-              <span class="maqueta__barra-grafica" style="height: 62%;"></span>
-              <span class="maqueta__barra-grafica maqueta__barra-grafica--verde" style="height: 90%;"></span>
-              <span class="maqueta__barra-grafica" style="height: 50%;"></span>
-              <span class="maqueta__barra-grafica" style="height: 70%;"></span>
-            </div>
-          </div>
-        </div>
+      <div class="portada__opciones" role="group" aria-label="Elige un negocio">
+        <button class="opcion" type="button" aria-pressed="true" data-negocio="llantera" data-color="#ee9626">Llantera</button>
+        <button class="opcion" type="button" aria-pressed="false" data-negocio="restaurante" data-color="#ed4931">Restaurante</button>
+        <button class="opcion" type="button" aria-pressed="false" data-negocio="clínica" data-color="#14a0b8">Clínica</button>
+        <button class="opcion" type="button" aria-pressed="false" data-negocio="finca" data-color="#469b1f">Finca</button>
       </div>
     </div>
   </section>

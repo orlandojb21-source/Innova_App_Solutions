@@ -1021,3 +1021,302 @@ a:hover { color: #7ce7f7; }
 @media (max-width: 900px) {
   .vitrina { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Innova App Solutions — sitio web público
+   Mucha imagen y poco texto. Modo oscuro fijo con bloques de color.
+   ========================================================================== */
+
+:root {
+  --fondo: #050b18;
+  --tarjeta: #0f1d38;
+  --claro: #f4f8ff;
+  --oscuro: #05142e;
+  --texto: #cfdaef;
+  --texto-suave: #9fb0cc;
+  --borde: #1c2c4c;
+
+  --celeste: #22d3ee;
+  --azul: #2f8fef;
+  --verde: #6ec96f;
+  --medico: #0ea5b7;
+  --dental: #8b8ef8;
+
+  --radio: 32px;
+  --ancho: 1320px;
+  --gutter: clamp(20px, 3.2vw, 40px);
+
+  --fuente-titulo: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --fuente-texto: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+  -webkit-text-size-adjust: 100%;
+}
+html:has(dialog[open]) { overflow: hidden; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  color: var(--claro);
+}
+
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, svg { max-width: 100%; }
+img { height: auto; }
+
+a { color: var(--celeste); text-decoration: none; }
+a:hover { color: #8fe9f7; }
+
+:focus-visible {
+  outline: 3px solid var(--celeste);
+  outline-offset: 3px;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saltar-al-contenido {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: var(--celeste);
+  color: var(--oscuro);
+  font-weight: 600;
+}
+.saltar-al-contenido:focus { top: 16px; color: var(--oscuro); }
+
+/* ---------- Botones ---------- */
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 0 34px;
+  border: 0;
+  border-radius: 40px;
+  background: var(--celeste);
+  color: var(--oscuro);
+  font: 600 21px/1.2 var(--fuente-texto);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.boton:hover { color: var(--oscuro); transform: translateY(-3px); }
+.boton--oscuro,
+.boton--oscuro:hover { background: var(--oscuro); color: #fff; }
+.boton--verde { min-height: 80px; background: var(--verde); font-size: 23px; }
+.boton--nav { min-height: 48px; padding: 0 24px; font-size: 17px; }
+
+/* ---------- Encabezado ---------- */
+
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--fondo);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.encabezado.esta-desplazado { border-bottom-color: var(--borde); }
+
+.encabezado__barra {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1360px;
+  min-height: 84px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: auto;
+  color: #fff;
+  font: 700 24px/1 var(--fuente-titulo);
+}
+.marca:hover { color: #fff; }
+
+.navegacion { display: flex; gap: 36px; margin-right: auto; }
+.navegacion__enlace {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--texto);
+  font-weight: 500;
+}
+.navegacion__enlace:hover { color: #fff; }
+
+.menu-boton {
+  display: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  background: var(--tarjeta);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* El mismo corte de 900px está en js/main.js. */
+@media (max-width: 900px) {
+  .menu-boton { display: grid; }
+  .navegacion {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 20px;
+    background: var(--fondo);
+    border-bottom: 1px solid var(--borde);
+  }
+  .navegacion.esta-abierta { display: flex; }
+  .navegacion__enlace { min-height: 54px; font-size: 20px; }
+}
+
+@media (max-width: 480px) {
+  .encabezado__barra { gap: 8px; min-height: 72px; padding: 0 14px; }
+  .marca { gap: 8px; font-size: 19px; }
+  .marca img { width: 44px; height: 44px; }
+  .boton--nav { min-height: 46px; padding: 0 15px; font-size: 15px; }
+}
+
+/* ---------- Portada rotativa ---------- */
+
+.marco {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 12px;
+}
+
+.portada {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 34px;
+  height: 720px;
+  padding: 72px 64px;
+  border-radius: 36px;
+  overflow: hidden;
+  background: #ee9626;
+  transition: background-color 0.9s;
+}
+.portada :focus-visible { outline-color: var(--oscuro); box-shadow: 0 0 0 3px #fff; }
+
+.portada__escena {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 60%;
+  opacity: 0;
+  transition: opacity 0.9s;
+}
+.portada__escena.esta-visible { opacity: 1; }
+
+.portada__titulo {
+  position: relative;
+  color: var(--oscuro);
+  font-size: clamp(46px, 7.2vw, 104px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.portada .boton { position: relative; }
+
+.portada__opciones {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+}
+.opcion {
+  min-height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 23px;
+  background: #fff;
+  color: var(--oscuro);
+  font: 600 16px var(--fuente-texto);
+  cursor: pointer;
+}
+.opcion[aria-pressed="true"] { background: var(--oscuro); color: #fff; }
+
+/* Por debajo de 1280px el título se encimaría con la imagen. */
+@media (max-width: 1279px) {
+  .portada { height: 760px; padding: 26px 22px; }
+  .portada__opciones { margin-top: 0; }
+  .portada__escena {
+    top: auto;
+    height: 470px;
+    object-position: 88% 50%;
+    -webkit-mask-image: linear-gradient(transparent, #000 24%);
+    mask-image: linear-gradient(transparent, #000 24%);
+  }
+}
+
+/* En celulares angostos "Tu restaurante," debe caber en una línea. */
+@media (max-width: 389px) {
+  .portada__titulo { font-size: 11.4vw; }
+}
+@media (max-width: 340px) {
+  .marca { font-size: 16px; }
+  .marca img { width: 38px; height: 38px; }
+}
+
+/* ---------- Sin movimiento, si la persona lo pidió en su equipo ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .boton:hover, .sistema:hover { transform: none; }
+}
