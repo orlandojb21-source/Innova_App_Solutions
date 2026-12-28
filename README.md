@@ -10,10 +10,15 @@ Innova App Solutions/
 │   ├── index.html          la página completa
 │   ├── privacidad.html     política de privacidad (enlazada en el pie)
 │   ├── css/styles.css      todos los estilos
-│   ├── js/main.js          menú móvil, portada rotativa, galerías, video e instalación
+│   ├── js/main.js          menú móvil, galerías, video e instalación
+│   ├── js/escenario.js     la portada y "Arma la tuya"
+│   ├── js/pantalla.js      lo que se ve en el teléfono de cada negocio
+│   ├── js/escena3d.js      el teléfono y los objetos en 3D
+│   ├── js/vendor/          Three.js r170, la librería de 3D (licencia MIT)
 │   ├── js/temporada.js     viste al robot según la fecha
 │   ├── img/                logo, íconos e imagen para compartir
-│   │   ├── escenas/        los cinco negocios de la portada y la terapista
+│   │   ├── 3d/             la portada en imagen, para equipos sin 3D
+│   │   ├── escenas/        las ilustraciones de los proyectos
 │   │   ├── robot/          el robot con cada disfraz
 │   │   └── demos/          capturas de los sistemas para clínicas
 │   ├── video/              el video corto
@@ -124,6 +129,16 @@ La **imagen de vista previa**, la que se ve al compartir el enlace por WhatsApp 
 Facebook, es `web/img/og-innovaapps.jpg` (1200×630 px). WhatsApp y Facebook guardan
 la anterior por un tiempo: si se cambia, conviene hacerlo con otro nombre de archivo
 y actualizar la etiqueta `og:image`.
+
+---
+
+## La portada 3D y "Arma la tuya"
+
+Al bajar, el teléfono gira y cambia de negocio. El 3D se carga después de que la
+página ya se ve; si el equipo no lo soporta o tiene activado el ahorro de datos, quedan
+las imágenes de `img/3d/`. Si se cambian los objetos o los colores, hay que rehacerlas.
+
+"Arma la tuya" no guarda ni envía nada: solo escribe el mensaje de WhatsApp.
 
 ---
 
