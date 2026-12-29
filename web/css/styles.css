@@ -612,6 +612,8 @@ a:hover { color: #8fe9f7; }
 .proyecto__titulo { font-size: clamp(32px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -0.02em; }
 .proyecto__tipo { margin-top: 8px; color: var(--texto-suave); }
 .proyecto__hace { margin: 18px 0 10px; color: var(--claro); font-size: clamp(19px, 1.7vw, 23px); line-height: 1.45; }
+.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.etiquetas li { padding: 4px 12px; border: 1px solid #2c4270; border-radius: 8px; color: var(--texto); font-size: 14px; line-height: 1.5; }
 .proyecto__enlace { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 
 /* ---------- Servicios ---------- */
