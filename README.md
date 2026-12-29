@@ -134,11 +134,22 @@ y actualizar la etiqueta `og:image`.
 
 ## La portada 3D y "Arma la tuya"
 
-Al bajar, el teléfono gira y cambia de negocio. El 3D se carga después de que la
+Es un solo banner: cambia de negocio cada 6 segundos y se detiene cuando alguien elige uno. El 3D se carga después de que la
 página ya se ve; si el equipo no lo soporta o tiene activado el ahorro de datos, quedan
 las imágenes de `img/3d/`. Si se cambian los objetos o los colores, hay que rehacerlas.
 
 "Arma la tuya" no guarda ni envía nada: solo escribe el mensaje de WhatsApp.
+
+---
+
+## El botón "Entrar"
+
+Abre una ventana con los enlaces a las apps de los clientes; están en `index.html`, en la
+ventana `entrar`. La web solo enlaza: no pide claves ni pasa datos a las apps, y cada app
+revisa quién entra. El panel de facturación no está en la lista porque solo entra el dueño.
+
+`web/vercel.json` lleva una lista de sitios permitidos (`Content-Security-Policy`). Si algún
+día se agrega Analytics, un mapa u otro servicio externo, hay que sumarlo ahí o no cargará.
 
 ---
 

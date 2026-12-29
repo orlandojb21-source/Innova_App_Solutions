@@ -1,5 +1,5 @@
 /* Innova App Solutions — portada 3D y "Arma la tuya".
-   Funciona sin 3D: las imágenes fijas están en el HTML y la app armada se
+   Funciona sin 3D: se ve la imagen fija de cada negocio y la app armada se
    dibuja en un teléfono plano. Nada de lo que se escribe se guarda ni se envía
    hasta que la persona toca el botón de WhatsApp. */
 
@@ -13,8 +13,10 @@ const bloques = [...escenario.querySelectorAll('.escena')];
 const pasos = bloques.map((bloque) => bloque.dataset.negocio);
 const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
 const MAXIMO = 4;
+const ARMA = pasos.length - 1;
 
 let escena = null;
+let actual = 0;
 
 /* ---------- La app que arma el visitante ---------- */
 
@@ -53,11 +55,11 @@ const actualizarEnlace = () => {
 const ctxPrevia = previa.getContext('2d');
 const pintarPrevia = () => dibujar(ctxPrevia, comoApp(leer()));
 
-const colorear = (base, t) => {
-  const colores = pasos.map((paso, i) => (i === pasos.length - 1 ? leer().color : NEGOCIOS[paso].color));
-  escenario.style.backgroundColor = t > 0 && t < 1
-    ? `color-mix(in srgb, ${colores[base + 1]} ${t * 100}%, ${colores[base]})`
-    : colores[t === 1 ? base + 1 : base];
+const colorDe = (paso) => (paso === ARMA ? leer().color : NEGOCIOS[pasos[paso]].color);
+const colorear = (de, a, t) => {
+  escenario.style.backgroundColor = t < 1
+    ? `color-mix(in srgb, ${colorDe(a)} ${t * 100}%, ${colorDe(de)})`
+    : colorDe(a);
 };
 
 formulario.addEventListener('input', (evento) => {
@@ -69,36 +71,95 @@ formulario.addEventListener('input', (evento) => {
   }
   limitarFunciones();
   actualizarEnlace();
-  bloques.at(-1).style.setProperty('--color', leer().color);
   pintarPrevia();
   if (escena) {
     if (evento.target.name === 'tipo') escena.cambiarTipo(evento.target.value);
     else escena.repintar();
-  }
+  } else if (actual === ARMA) colorear(ARMA, ARMA, 1);
 });
 formulario.addEventListener('submit', (evento) => evento.preventDefault());
 
 limitarFunciones();
 actualizarEnlace();
-bloques.at(-1).style.setProperty('--color', leer().color);
 document.fonts.ready.then(pintarPrevia);
 
-/* ---------- Títulos que se arman al aparecer ---------- */
+/* ---------- El banner: un negocio a la vez ---------- */
 
-if (!sinMovimiento.matches) {
-  const observador = new IntersectionObserver((entradas) => entradas.forEach((entrada) => {
-    entrada.target.classList.toggle('esta-oculta', !entrada.isIntersecting);
-  }), { threshold: 0.3 });
-  bloques.slice(1).forEach((bloque) => {
-    bloque.classList.add('esta-oculta');
-    observador.observe(bloque);
-  });
-}
+const opciones = [...escenario.querySelectorAll('.opcion')];
+const fila = escenario.querySelector('.opciones');
+const imagen = document.getElementById('escena-imagen');
+const pausa = document.getElementById('banner-pausa');
+
+const mostrar = (paso) => {
+  actual = paso;
+  bloques.forEach((bloque, i) => bloque.classList.toggle('esta-activa', i === paso));
+  opciones.forEach((opcion, i) => opcion.setAttribute('aria-pressed', String(i === paso)));
+  fila.scrollTo({ left: opciones[paso].offsetLeft - (fila.clientWidth - opciones[paso].offsetWidth) / 2 });
+  escenario.classList.toggle('en-arma', paso === ARMA);
+  robotLibre();
+  if (!escena) {
+    if (paso !== ARMA) imagen.src = `img/3d/${pasos[paso]}.webp`;
+    colorear(paso, paso, 1);
+  }
+};
+
+// El turno lo marca la animación CSS del botón activo: al terminar, pasa al siguiente.
+// Con "reducir movimiento" no hay animación y el banner no cambia solo.
+const andar = (si) => {
+  escenario.classList.toggle('en-marcha', si);
+  pausa.setAttribute('aria-label', si ? 'Pausar' : 'Reproducir');
+};
+const elegir = (paso) => {
+  andar(false);
+  mostrar(paso);
+};
+fila.addEventListener('animationend', () => mostrar((actual + 1) % ARMA));
+opciones.forEach((opcion, i) => opcion.addEventListener('click', () => elegir(i)));
+pausa.addEventListener('click', () => {
+  const si = !escenario.classList.contains('en-marcha');
+  if (si && actual === ARMA) mostrar(0);
+  andar(si);
+});
+
+// "Ármala aquí" abre el armador con el negocio que se estaba viendo.
+document.addEventListener('click', (evento) => {
+  const enlaceArma = evento.target.closest('a[href="#arma"]');
+  if (!enlaceArma) return;
+  const negocio = enlaceArma.closest('.escena')?.dataset.negocio;
+  if (negocio) {
+    const tipo = formulario.querySelector(`[name="tipo"][value="${negocio}"]`);
+    tipo.checked = true;
+    tipo.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  elegir(ARMA);
+});
+
+// Deslizar el dedo a los lados cambia de negocio.
+let inicioX = null;
+escenario.addEventListener('pointerdown', (evento) => {
+  const libre = evento.pointerType !== 'mouse' && !evento.target.closest('.opciones, .arma__panel');
+  inicioX = libre ? evento.clientX : null;
+});
+escenario.addEventListener('pointerup', (evento) => {
+  if (inicioX === null) return;
+  const recorrido = evento.clientX - inicioX;
+  inicioX = null;
+  if (Math.abs(recorrido) > 60) elegir((actual + (recorrido < 0 ? 1 : ARMA)) % pasos.length);
+});
 
 /* En celular el robot taparía el botón mientras se arma la app. */
+let aLaVista = true;
+function robotLibre() {
+  document.body.classList.toggle('esta-armando', aLaVista && actual === ARMA);
+}
 new IntersectionObserver(([entrada]) => {
-  document.body.classList.toggle('esta-armando', entrada.isIntersecting);
-}, { threshold: 0.5 }).observe(bloques.at(-1));
+  aLaVista = entrada.isIntersecting;
+  escenario.classList.toggle('fuera', !aLaVista);
+  robotLibre();
+}, { threshold: 0.4 }).observe(escenario);
+
+if (window.location.hash === '#arma') elegir(ARMA);
+else andar(!sinMovimiento.matches);
 
 /* ---------- 3D: después de que la página ya se ve ---------- */
 
@@ -117,11 +178,11 @@ async function iniciar3d() {
     lienzo3d: document.getElementById('lienzo-3d'),
     lienzoApp,
     contenedor: escenario,
-    fijo: escenario.querySelector('.escenario__fijo'),
     caja: escenario.querySelector('.escenario__marco'),
     cajaArma: escenario.querySelector('.escenario__marco--arma'),
     pasos,
-    alPintar: (paso) => dibujar(ctx, paso === pasos.length - 1 ? comoApp(leer()) : NEGOCIOS[pasos[paso]]),
+    pasoActual: () => actual,
+    alPintar: (paso) => dibujar(ctx, paso === ARMA ? comoApp(leer()) : NEGOCIOS[pasos[paso]]),
     alMover: colorear,
     quieto: () => sinMovimiento.matches,
   });

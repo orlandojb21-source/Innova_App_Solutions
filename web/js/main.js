@@ -26,7 +26,7 @@
 
     // Al tocar cualquier enlace el menú se cierra, si no tapa la sección destino.
     navegacion.addEventListener('click', (evento) => {
-      if (evento.target.closest('a')) cerrarMenu();
+      if (evento.target.closest('a, button')) cerrarMenu();
     });
 
     document.addEventListener('keydown', (evento) => {
@@ -37,7 +37,7 @@
     });
 
     // Si la pantalla vuelve a tamaño de escritorio, el estado móvil deja de aplicar.
-    window.matchMedia('(min-width: 901px)').addEventListener('change', (consulta) => {
+    window.matchMedia('(min-width: 1081px)').addEventListener('change', (consulta) => {
       if (consulta.matches) cerrarMenu();
     });
   }

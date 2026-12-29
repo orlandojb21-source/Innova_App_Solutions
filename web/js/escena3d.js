@@ -397,7 +397,7 @@ function ambiente(render) {
 // Deja respirar a la página entre tareas pesadas.
 const pausa = () => new Promise((listo) => { setTimeout(listo, 30); });
 
-export async function crearEscena({ lienzo3d, lienzoApp, contenedor, fijo, caja, cajaArma, pasos, alPintar, alMover, quieto }) {
+export async function crearEscena({ lienzo3d, lienzoApp, contenedor, caja, cajaArma, pasos, pasoActual, alPintar, alMover, quieto }) {
   const render = new T.WebGLRenderer({ canvas: lienzo3d, alpha: true, antialias: true, powerPreference: 'high-performance' });
   render.debug.checkShaderErrors = false; // revisarlos obliga a esperar a la tarjeta gráfica
   await pausa();
@@ -428,10 +428,14 @@ export async function crearEscena({ lienzo3d, lienzoApp, contenedor, fijo, caja,
     });
   };
 
+  const arma = pasos.length - 1;
   let calidad = Math.min(window.devicePixelRatio || 1, 2);
-  let posicion = null;
+  // Giro en curso: del paso "de" al paso "a"; avance 1 = quieto.
+  let de = pasoActual();
+  let a = de;
+  let avance = 1;
   let pasoPintado = -1;
-  let ultimoTipo = pasos[pasos.length - 1];
+  let ultimoTipo = pasos[arma];
   let cambio = null;
   let salto = 0;
   let ratonX = 0;
@@ -443,8 +447,6 @@ export async function crearEscena({ lienzo3d, lienzoApp, contenedor, fijo, caja,
   let cuadro = 0;
   let anterior = 0;
   let lentos = 0;
-  let tope = 0;
-  let alto = 1;
   let marcos = [];
   let tamano = [1, 1];
 
@@ -457,8 +459,6 @@ export async function crearEscena({ lienzo3d, lienzoApp, contenedor, fijo, caja,
   const medir = () => {
     const w = lienzo3d.clientWidth;
     const h = lienzo3d.clientHeight;
-    tope = parseFloat(getComputedStyle(fijo).top);
-    alto = contenedor.querySelector('.escena').offsetHeight;
     render.setPixelRatio(calidad);
     render.setSize(w, h, false);
     marcos = [caja, cajaArma].map((m) => [m.offsetWidth, m.offsetLeft, m.offsetTop]);
@@ -476,12 +476,14 @@ export async function crearEscena({ lienzo3d, lienzoApp, contenedor, fijo, caja,
     anterior = ahora;
     const tiempo = quieto() ? 0 : ahora / 1000;
 
-    // Avance: 0 en la primera pantalla, 1 en la segunda…
-    const meta = Math.min(pasos.length - 1, Math.max(0, (tope - contenedor.getBoundingClientRect().top) / alto));
-    posicion = posicion === null || quieto() ? meta : posicion + (meta - posicion) * (1 - Math.exp(-dt * 9));
-    const base = Math.min(pasos.length - 2, Math.floor(posicion));
-    let t = limitar((posicion - base - 0.2) / 0.6);
-    t = quieto() ? Math.round(t) : suave(t);
+    // Si eligen otro negocio a medio giro, se cambia el destino mientras aún no se ve.
+    const pedido = pasoActual();
+    if (pedido !== a && (avance === 1 || avance < 0.5)) {
+      if (avance === 1) avance = 0;
+      a = pedido;
+    }
+    avance = quieto() ? 1 : Math.min(1, avance + dt / 1.1);
+    const t = suave(avance);
 
     // Cambio de tipo dentro de "Arma la tuya": mismo giro, pero por tiempo.
     let giroExtra = 0;
@@ -494,23 +496,23 @@ export async function crearEscena({ lienzo3d, lienzoApp, contenedor, fijo, caja,
       if (cambio.avance >= 0.5 && !cambio.hecho) {
         cambio.hecho = true;
         ultimoTipo = cambio.tipo;
-        pintarApp(pasos.length - 1);
+        pintarApp(arma);
       }
       if (cambio.avance === 1) cambio = null;
     }
 
-    const paso = t >= 0.5 ? base + 1 : base;
+    const paso = t >= 0.5 ? a : de;
     if (paso !== pasoPintado) pintarApp(paso);
-    alMover(base, t);
+    alMover(de, a, t);
 
     const pesos = {};
     const sumar = (i, peso) => {
-      const esArma = i === pasos.length - 1;
+      const esArma = i === arma;
       const tipo = esArma ? ultimoTipo : pasos[i];
       pesos[tipo] = Math.max(pesos[tipo] || 0, peso * (esArma ? pesoArma : 1));
     };
-    sumar(base, limitar(1 - t * 2));
-    sumar(base + 1, limitar(t * 2 - 1));
+    sumar(de, limitar(1 - t * 2));
+    sumar(a, limitar(t * 2 - 1));
 
     const amortiguar = 1 - Math.exp(-dt * 6);
     mira.x += (ratonX - mira.x) * amortiguar;
@@ -518,7 +520,7 @@ export async function crearEscena({ lienzo3d, lienzoApp, contenedor, fijo, caja,
     mira.arrastre += (arrastre - mira.arrastre) * amortiguar;
     salto *= Math.exp(-dt * 7);
 
-    movil.rotation.set(0.06 + mira.y * 0.16, -0.32 + mira.x * 0.4 + mira.arrastre + (base + t) * TAU + giroExtra, 0.045);
+    movil.rotation.set(0.06 + mira.y * 0.16, -0.32 + mira.x * 0.4 + mira.arrastre + t * TAU + giroExtra, 0.045);
     movil.position.y = Math.sin(tiempo * 1.1) * 0.07;
     movil.scale.setScalar(1 + salto * 0.06);
 
@@ -545,8 +547,9 @@ export async function crearEscena({ lienzo3d, lienzoApp, contenedor, fijo, caja,
       });
     });
 
-    encuadrar(base === pasos.length - 2 ? t : 0);
+    encuadrar((de === arma ? 1 - t : 0) + (a === arma ? t : 0));
     render.render(escena, camara);
+    if (avance === 1) de = a;
 
     // Si el equipo no da abasto, baja la resolución antes que la fluidez.
     lentos = dt > 0.03 ? lentos + 1 : Math.max(0, lentos - 1);
@@ -569,14 +572,6 @@ export async function crearEscena({ lienzo3d, lienzoApp, contenedor, fijo, caja,
     }
   };
 
-  let enPantalla = false;
-  new IntersectionObserver(([entrada]) => {
-    enPantalla = entrada.isIntersecting;
-    revisar(enPantalla);
-  }).observe(contenedor);
-  document.addEventListener('visibilitychange', () => revisar(enPantalla));
-  new ResizeObserver(medir).observe(lienzo3d);
-
   contenedor.addEventListener('pointermove', (evento) => {
     if (quieto()) return;
     if (evento.pointerType === 'mouse') {
@@ -588,15 +583,28 @@ export async function crearEscena({ lienzo3d, lienzoApp, contenedor, fijo, caja,
   });
   // Con el dedo se gira en horizontal; el desplazamiento vertical sigue siendo de la página.
   contenedor.addEventListener('pointerdown', (evento) => {
-    if (evento.pointerType !== 'mouse' && !evento.target.closest('.arma__panel')) dedo = evento.clientX;
+    if (evento.pointerType !== 'mouse' && !evento.target.closest('.arma__panel, .opciones')) dedo = evento.clientX;
   });
   ['pointerup', 'pointercancel'].forEach((tipo) => window.addEventListener(tipo, () => { dedo = null; arrastre = 0; }));
 
-  crearConjunto(pasos[0]);
+  crearConjunto(pasos[a]);
   await pausa();
   await render.compileAsync(escena, camara);
   medir();
   dibujarCuadro(performance.now());
+
+  let enPantalla = false;
+  new IntersectionObserver(([entrada]) => {
+    enPantalla = entrada.isIntersecting;
+    revisar(enPantalla);
+  }).observe(contenedor);
+  document.addEventListener('visibilitychange', () => revisar(enPantalla));
+  // Al cambiar de tamaño el lienzo se borra: se repinta en el mismo cuadro.
+  new ResizeObserver(() => {
+    medir();
+    dibujarCuadro(performance.now());
+  }).observe(lienzo3d);
+
   // Los demás negocios se preparan de a uno, antes de que hagan falta.
   (async () => {
     for (const nombre of Object.keys(CONJUNTOS)) {
@@ -607,12 +615,16 @@ export async function crearEscena({ lienzo3d, lienzoApp, contenedor, fijo, caja,
 
   return {
     repintar() {
-      if (pasoPintado === pasos.length - 1) {
+      if (pasoPintado === arma) {
         pintarApp(pasoPintado);
         if (!quieto()) salto = 1;
       }
     },
     cambiarTipo(tipo) {
+      if (pasoPintado !== arma) {
+        ultimoTipo = tipo;
+        return;
+      }
       if (cambio && !cambio.hecho) cambio.tipo = tipo;
       else cambio = { tipo, avance: 0, hecho: false };
     },
