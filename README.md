@@ -118,7 +118,7 @@ Si algún día cambian, hay que actualizarlos en estos archivos:
 | Dato | Valor actual | Archivos |
 |---|---|---|
 | Dominio | `innovaapps.app` | `index.html`, `robots.txt`, `sitemap.xml` |
-| WhatsApp | `50767604043` | `index.html` (todos los enlaces `wa.me`) |
+| WhatsApp | `50767604043` | `index.html` (todos los enlaces `wa.me` y datos para Google) |
 | Correo | `info@innovaapps.app` | `index.html` (enlace `mailto` y datos para Google) |
 
 La página legal `web/privacidad.html` también lleva el WhatsApp y el correo. Hay que
