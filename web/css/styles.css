@@ -226,6 +226,7 @@ a:hover { color: #8fe9f7; }
   --centro-arma: 50%;
   position: relative;
   isolation: isolate;
+  overflow: clip; /* el teléfono fijo no debe pasar a la sección siguiente */
   background-color: #8c5bee;
   color: var(--oscuro);
   touch-action: pan-y;

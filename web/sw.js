@@ -10,7 +10,7 @@
  * ya visitó el sitio seguirá viendo los archivos viejos guardados.
  */
 
-const VERSION = 'v7';
+const VERSION = 'v9';
 const CACHE_SITIO = `innova-sitio-${VERSION}`;
 const CACHE_FUENTES = `innova-fuentes-${VERSION}`;
 
