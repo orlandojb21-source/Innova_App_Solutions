@@ -7,7 +7,7 @@
 <!--
   Datos de contacto (si cambian, hay que actualizarlos en los tres lugares):
   · Dominio  innovaapps.app     → canonical, og:url, og:image, robots.txt, sitemap.xml
-  · WhatsApp 50767604043        → todos los enlaces wa.me (encabezado, portada, servicios, galerías, cierre y robot)
+  · WhatsApp 50767604043        → todos los enlaces wa.me (encabezado, portada, servicios, galerías, cierre y botón fijo)
   · Correo   info@innovaapps.app → enlace mailto y datos estructurados
 -->
 
@@ -175,7 +175,8 @@
       </div>
       <figure class="portada__figura">
         <div class="laptop">
-          <img src="img/portada/panel-960.webp" srcset="img/portada/panel-640.webp 640w, img/portada/panel-960.webp 960w, img/portada/panel-1440.webp 1440w" sizes="(max-width: 900px) 92vw, (max-width: 1320px) 53vw, 690px" width="1440" height="900" fetchpriority="high" alt="Panel de un sistema para clínica: citas del día, pacientes, cobros y alertas">
+          <img class="laptop__robot" data-robot src="img/robot/base.webp" width="795" height="840" alt="">
+          <img class="laptop__pantalla" src="img/portada/panel-960.webp" srcset="img/portada/panel-640.webp 640w, img/portada/panel-960.webp 960w, img/portada/panel-1440.webp 1440w" sizes="(max-width: 900px) 92vw, (max-width: 1320px) 53vw, 690px" width="1440" height="900" fetchpriority="high" alt="Panel de un sistema para clínica: citas del día, pacientes, cobros y alertas">
         </div>
         <figcaption class="nota">Sistema de demostración con datos ficticios.</figcaption>
       </figure>
@@ -492,6 +493,7 @@
   <!-- ====================== CIERRE ====================== -->
   <section class="contenedor cierre" id="contacto">
     <h2 class="cierre__titulo">¿Hacemos<br>la tuya?</h2>
+    <img class="cierre__robot" data-robot src="img/robot/base.webp" width="795" height="840" loading="lazy" alt="">
     <div class="cierre__contacto">
       <a class="boton boton--verde" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>
@@ -518,13 +520,13 @@
   <p>&copy; <span id="anio">2026</span> Innova App Solutions · Panamá</p>
 </footer>
 
-<!-- ====================== ROBOT FIJO Y FLECHA PARA SUBIR ====================== -->
-<div class="acompanante">
-  <a class="mascota" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
-    <img id="robot" src="img/robot/base.webp" width="795" height="840" alt="">
-  </a>
+<!-- ====================== WHATSAPP FIJO Y FLECHA PARA SUBIR ====================== -->
+<div class="flotante">
   <a class="subir" href="#inicio" aria-label="Volver arriba">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>
+  </a>
+  <a class="flotante__whatsapp" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/><path transform="translate(7.4 6.4) scale(.42)" fill="currentColor" stroke="none" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
   </a>
 </div>
 

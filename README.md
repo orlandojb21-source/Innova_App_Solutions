@@ -152,8 +152,9 @@ día se agrega Analytics, un mapa u otro servicio externo, hay que sumarlo ahí 
 
 ## El robot cambia según la temporada
 
-`web/js/temporada.js` elige la imagen del robot con la fecha de Panamá. El robot
-queda fijo en la pantalla durante todo el recorrido y al tocarlo abre WhatsApp; la flecha de abajo vuelve al inicio:
+`web/js/temporada.js` elige la imagen del robot con la fecha de Panamá. Viste a
+todas las que tengan `data-robot`: la de la portada y la del contacto. En la esquina queda fijo un botón de
+WhatsApp, con la flecha para volver al inicio:
 
 | Temporada | Fechas | Imagen en `web/img/robot/` |
 |---|---|---|

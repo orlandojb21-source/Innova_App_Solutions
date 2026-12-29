@@ -105,7 +105,7 @@ const mostrar = (paso) => {
   fila.scrollTo({ left: opciones[paso].offsetLeft - (fila.clientWidth - opciones[paso].offsetWidth) / 2 });
   escenario.classList.toggle('en-arma', paso === ARMA);
   actualizarMarcha();
-  robotLibre();
+  despejar();
   if (!escena) {
     if (paso !== ARMA) imagen.src = `img/3d/${pasos[paso]}.webp`;
     colorear(paso, paso, 1);
@@ -148,15 +148,15 @@ escenario.addEventListener('pointerup', (evento) => {
   if (Math.abs(recorrido) > 60) mostrar((actual + (recorrido < 0 ? 1 : ARMA)) % pasos.length);
 });
 
-/* En celular el robot taparía el botón mientras se arma la app. */
+/* En celular los botones fijos taparían el armador. */
 let aLaVista = true;
-function robotLibre() {
+function despejar() {
   document.body.classList.toggle('esta-armando', aLaVista && actual === ARMA);
 }
 new IntersectionObserver(([entrada]) => {
   aLaVista = entrada.isIntersecting;
   escenario.classList.toggle('fuera', !aLaVista);
-  robotLibre();
+  despejar();
 }, { threshold: 0.4 }).observe(escenario);
 
 // Un enlace directo a #arma abre el armador; al recargar, el banner empieza de nuevo.
