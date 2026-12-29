@@ -6,21 +6,22 @@
  * archivos que no cambian de nombre (css, js, imágenes) se sirven del caché
  * y se refrescan de fondo, para que la segunda visita abra al instante.
  *
- * Al cambiar index.html, el css o el js hay que subir VERSION. Si no, quien
+ * Al cambiar index.html, el css o el js hay que subir VERSION, y también el
+ * "?v15" de los enlaces en index.html y privacidad.html. Si no, quien
  * ya visitó el sitio seguirá viendo los archivos viejos guardados.
  */
 
-const VERSION = 'v14';
+const VERSION = 'v15';
 const CACHE_SITIO = `innova-sitio-${VERSION}`;
 const CACHE_FUENTES = `innova-fuentes-${VERSION}`;
 
 const ESENCIALES = [
   './',
   './index.html',
-  './css/styles.css',
-  './js/main.js',
-  './js/temporada.js',
-  './js/escenario.js',
+  `./css/styles.css?${VERSION}`,
+  `./js/main.js?${VERSION}`,
+  `./js/temporada.js?${VERSION}`,
+  `./js/escenario.js?${VERSION}`,
   './js/pantalla.js',
   './site.webmanifest',
   './img/portada/panel-960.webp',

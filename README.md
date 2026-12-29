@@ -171,6 +171,9 @@ que ajustar ahí los segundos y en `styles.css` la posición).
 Para agregar una temporada: guarda la imagen ahí, de 795×840 px y con fondo
 transparente, y agrega una línea a la lista al inicio del archivo.
 
+Si cambias el css o el js, sube `VERSION` en `sw.js` y el `?v15` de los enlaces en `index.html` y
+`privacidad.html`; si no, algunos navegadores seguirán con el archivo viejo.
+
 Para ver un disfraz sin esperar la fecha: `innovaapps.app/?temporada=navidad`
 (también `anio`, `amor`, `patrias` y `base`).
 
