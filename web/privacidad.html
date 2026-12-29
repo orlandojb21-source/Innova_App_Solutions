@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v15">
+<link rel="stylesheet" href="css/styles.css?v16">
 </head>
 <body>
 
@@ -77,15 +77,32 @@
 </main>
 
 <footer class="pie">
-  <img src="img/icon-app-192.png" alt="" width="96" height="96" loading="lazy">
-  <p class="pie__nombre">InnovaApps</p>
-  <nav class="pie__enlaces" aria-label="Enlaces del pie">
-    <a href="./">Inicio</a>
-    <a href="privacidad.html" aria-current="page">Política de privacidad</a>
-  </nav>
-  <p>&copy; <span id="anio">2026</span> Innova App Solutions · Panamá</p>
+  <div class="contenedor pie__columnas">
+    <div class="pie__marca">
+      <img src="img/icon-app-192.png" alt="" width="64" height="64" loading="lazy">
+      <p class="pie__nombre">InnovaApps</p>
+      <p>InnovaApps es la marca de Innova App Solutions.</p>
+    </div>
+    <nav class="pie__enlaces" aria-label="Secciones">
+      <a href="./#proyectos">Proyectos</a>
+      <a href="./#servicios">Servicios</a>
+      <a href="./#proceso">Cómo trabajamos</a>
+      <a href="./#nosotros">Nosotros</a>
+      <a href="./#contacto">Contacto</a>
+    </nav>
+    <div class="pie__enlaces">
+      <a href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">WhatsApp +507 6760-4043</a>
+      <a href="mailto:info@innovaapps.app">info@innovaapps.app</a>
+      <a href="https://www.instagram.com/innovaapps.app" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/people/Innova-App-Solutions/61597842426195/" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <div class="pie__enlaces">
+      <a href="privacidad.html" aria-current="page">Política de privacidad</a>
+    </div>
+  </div>
+  <p class="contenedor">&copy; <span id="anio">2026</span> Innova App Solutions · Panamá</p>
 </footer>
 
-<script src="js/main.js?v15" defer></script>
+<script src="js/main.js?v16" defer></script>
 </body>
 </html>
