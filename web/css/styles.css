@@ -594,19 +594,9 @@ a:hover { color: #8fe9f7; }
 .proyecto { display: grid; grid-template-columns: 7fr 5fr; align-items: center; gap: clamp(28px, 5vw, 72px); }
 .proyecto:nth-child(even) { grid-template-columns: 5fr 7fr; }
 .proyecto:nth-child(even) .proyecto__figura { order: 1; }
-.proyecto__figura { position: relative; min-width: 0; margin: 0; border: 1px solid var(--borde); border-radius: 20px; overflow: hidden; }
-.proyecto__figura img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 88% 50%; }
-.proyecto__figura figcaption {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  padding: 4px 10px;
-  border-radius: 8px;
-  background: var(--fondo);
-  color: var(--texto);
-  font-size: 13px;
-  line-height: 1.4;
-}
+.proyecto__figura { min-width: 0; margin: 0; }
+.proyecto__figura img { display: block; width: 100%; border: 1px solid var(--borde); border-radius: 20px; }
+.proyecto__figura figcaption { margin-top: 8px; color: var(--texto-suave); font-size: 14px; line-height: 1.4; }
 .estado {
   display: inline-block;
   margin-bottom: 18px;
