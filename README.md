@@ -134,7 +134,8 @@ y actualizar la etiqueta `og:image`.
 
 ## La portada 3D y "Arma la tuya"
 
-Es un solo banner: cambia de negocio cada 6 segundos y se detiene cuando alguien elige uno. El 3D se carga después de que la
+Es un solo banner: cambia de negocio cada 6 segundos. Solo se detiene con el botón de
+pausa o mientras alguien arma su app. El 3D se carga después de que la
 página ya se ve; si el equipo no lo soporta o tiene activado el ahorro de datos, quedan
 las imágenes de `img/3d/`. Si se cambian los objetos o los colores, hay que rehacerlas.
 

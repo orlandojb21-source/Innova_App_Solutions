@@ -336,8 +336,8 @@ a:hover { color: #8fe9f7; }
   animation: turno 6s linear;
 }
 @keyframes turno { from { transform: scaleX(0); } }
-/* No cambia mientras alguien va a tocar un botón, lo usa con el teclado o no lo ve. */
-.escenario:is(.fuera, :has(.escena__acciones:hover, .opciones:hover, :focus-visible)) .opcion::before { animation-play-state: paused !important; }
+/* Espera mientras se usa con el teclado o no está a la vista. */
+.escenario:is(.fuera, :has(:focus-visible)) .opcion::before { animation-play-state: paused !important; }
 .opciones__pausa { display: grid; place-items: center; padding: 0; }
 .opciones__icono-play, .en-marcha .opciones__icono-pausa { display: inline; }
 .opciones__icono-pausa, .en-marcha .opciones__icono-play { display: none; }

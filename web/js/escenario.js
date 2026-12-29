@@ -90,12 +90,21 @@ const fila = escenario.querySelector('.opciones');
 const imagen = document.getElementById('escena-imagen');
 const pausa = document.getElementById('banner-pausa');
 
+// Solo se detiene con el botón de pausa o mientras se arma una app.
+let detenido = false;
+const actualizarMarcha = () => {
+  const si = !detenido && actual !== ARMA;
+  escenario.classList.toggle('en-marcha', si);
+  pausa.setAttribute('aria-label', si ? 'Pausar' : 'Reproducir');
+};
+
 const mostrar = (paso) => {
   actual = paso;
   bloques.forEach((bloque, i) => bloque.classList.toggle('esta-activa', i === paso));
   opciones.forEach((opcion, i) => opcion.setAttribute('aria-pressed', String(i === paso)));
   fila.scrollTo({ left: opciones[paso].offsetLeft - (fila.clientWidth - opciones[paso].offsetWidth) / 2 });
   escenario.classList.toggle('en-arma', paso === ARMA);
+  actualizarMarcha();
   robotLibre();
   if (!escena) {
     if (paso !== ARMA) imagen.src = `img/3d/${pasos[paso]}.webp`;
@@ -105,20 +114,12 @@ const mostrar = (paso) => {
 
 // El turno lo marca la animación CSS del botón activo: al terminar, pasa al siguiente.
 // Con "reducir movimiento" no hay animación y el banner no cambia solo.
-const andar = (si) => {
-  escenario.classList.toggle('en-marcha', si);
-  pausa.setAttribute('aria-label', si ? 'Pausar' : 'Reproducir');
-};
-const elegir = (paso) => {
-  andar(false);
-  mostrar(paso);
-};
 fila.addEventListener('animationend', () => mostrar((actual + 1) % ARMA));
-opciones.forEach((opcion, i) => opcion.addEventListener('click', () => elegir(i)));
+opciones.forEach((opcion, i) => opcion.addEventListener('click', () => mostrar(i)));
 pausa.addEventListener('click', () => {
-  const si = !escenario.classList.contains('en-marcha');
-  if (si && actual === ARMA) mostrar(0);
-  andar(si);
+  detenido = escenario.classList.contains('en-marcha');
+  if (actual === ARMA) mostrar(0);
+  else actualizarMarcha();
 });
 
 // "Ármala aquí" abre el armador con el negocio que se estaba viendo.
@@ -131,7 +132,7 @@ document.addEventListener('click', (evento) => {
     tipo.checked = true;
     tipo.dispatchEvent(new Event('input', { bubbles: true }));
   }
-  elegir(ARMA);
+  mostrar(ARMA);
 });
 
 // Deslizar el dedo a los lados cambia de negocio.
@@ -144,7 +145,7 @@ escenario.addEventListener('pointerup', (evento) => {
   if (inicioX === null) return;
   const recorrido = evento.clientX - inicioX;
   inicioX = null;
-  if (Math.abs(recorrido) > 60) elegir((actual + (recorrido < 0 ? 1 : ARMA)) % pasos.length);
+  if (Math.abs(recorrido) > 60) mostrar((actual + (recorrido < 0 ? 1 : ARMA)) % pasos.length);
 });
 
 /* En celular el robot taparía el botón mientras se arma la app. */
@@ -158,8 +159,9 @@ new IntersectionObserver(([entrada]) => {
   robotLibre();
 }, { threshold: 0.4 }).observe(escenario);
 
-if (window.location.hash === '#arma') elegir(ARMA);
-else andar(!sinMovimiento.matches);
+// Un enlace directo a #arma abre el armador; al recargar, el banner empieza de nuevo.
+const recargada = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+mostrar(window.location.hash === '#arma' && !recargada ? ARMA : 0);
 
 /* ---------- 3D: después de que la página ya se ve ---------- */
 
