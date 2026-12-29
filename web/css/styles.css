@@ -555,7 +555,7 @@ a:hover { color: #8fe9f7; }
   bottom: 12px;
   padding: 4px 10px;
   border-radius: 8px;
-  background: rgba(5, 11, 24, 0.82);
+  background: var(--fondo);
   color: var(--texto);
   font-size: 13px;
   line-height: 1.4;
