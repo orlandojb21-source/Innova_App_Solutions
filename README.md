@@ -9,6 +9,7 @@ Innova App Solutions/
 ├── web/            ← LA PÁGINA WEB PÚBLICA  (innovaapps.app)
 │   ├── index.html          la página completa
 │   ├── privacidad.html     política de privacidad (enlazada en el pie)
+│   ├── en/                 la versión en inglés: página, privacidad y su manifest
 │   ├── css/styles.css      todos los estilos
 │   ├── js/main.js          menú móvil, galerías e instalación
 │   ├── js/escenario.js     el banner 3D y "Arma la tuya"
@@ -144,6 +145,17 @@ otro nombre de archivo.
 
 ---
 
+## Español e inglés
+
+El español está en `/` y el inglés en `/en/`, con el mismo diseño y los mismos `css` y `js`.
+Todo cambio de texto va en las dos: `index.html` con `en/index.html`, y `privacidad.html` con
+`en/privacy.html`. Los textos del teléfono 3D están en `js/pantalla.js` y los avisos en
+`js/main.js`; ambos eligen el idioma con el `lang` de la página. Si alguien cambia de idioma, el navegador lo
+recuerda y al volver se le ofrece con un enlace; nunca se redirige. Las imágenes fijas del
+teléfono en inglés están en `img/3d/en/` y la de compartir es `img/og-company.jpg`.
+
+---
+
 ## El banner 3D y "Arma la tuya"
 
 Es un solo banner: cambia de negocio cada 6 segundos. Solo se detiene con el botón de
@@ -179,8 +191,8 @@ WhatsApp, con la flecha para volver al inicio:
 Para agregar una temporada: guarda la imagen ahí, de 795×840 px y con fondo
 transparente, y agrega una línea a la lista al inicio del archivo.
 
-Si cambias el css o el js, sube `VERSION` en `sw.js` y el `?v22` de los enlaces en `index.html` y
-`privacidad.html`; si no, algunos navegadores seguirán con el archivo viejo.
+Si cambias el css o el js, sube `VERSION` en `sw.js` y el `?v23` de los enlaces en `index.html`,
+`privacidad.html` y las dos páginas de `en/`; si no, algunos navegadores seguirán con el archivo viejo.
 
 Para ver un disfraz sin esperar la fecha: `innovaapps.app/?temporada=navidad`
 (también `anio`, `amor`, `patrias` y `base`).

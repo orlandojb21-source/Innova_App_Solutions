@@ -3,7 +3,7 @@
    dibuja en un teléfono plano. Nada de lo que se escribe se guarda ni se envía
    hasta que la persona toca el botón de WhatsApp. */
 
-import { NEGOCIOS, ANCHO, ALTO, dibujar } from './pantalla.js';
+import { NEGOCIOS, ANCHO, ALTO, dibujar, en, t } from './pantalla.js';
 
 const escenario = document.getElementById('negocios');
 const formulario = document.getElementById('arma-formulario');
@@ -43,11 +43,11 @@ const limitarFunciones = () => {
 const actualizarEnlace = () => {
   const { nombre, funciones } = leer();
   const mensaje = [
-    'Hola, InnovaApps. Armé mi app en su página y quiero hacerla real.',
-    nombre && `Negocio: ${nombre}`,
-    `Tipo: ${etiqueta('tipo')}`,
+    en ? 'Hi, InnovaApps. I built my app on your page and I want to make it real.' : 'Hola, InnovaApps. Armé mi app en su página y quiero hacerla real.',
+    nombre && `${en ? 'Business' : 'Negocio'}: ${nombre}`,
+    `${en ? 'Type' : 'Tipo'}: ${etiqueta('tipo')}`,
     `Color: ${etiqueta('color')}`,
-    funciones.length && `Con: ${funciones.join(', ')}`,
+    funciones.length && `${en ? 'With' : 'Con'}: ${funciones.map(t).join(', ')}`,
   ].filter(Boolean).join('\n');
   enlace.href = `${enlace.href.split('?')[0]}?text=${encodeURIComponent(mensaje)}`;
 };
@@ -95,7 +95,7 @@ let detenido = false;
 const actualizarMarcha = () => {
   const si = !detenido && actual !== ARMA;
   escenario.classList.toggle('en-marcha', si);
-  pausa.setAttribute('aria-label', si ? 'Pausar' : 'Reproducir');
+  pausa.setAttribute('aria-label', si ? (en ? 'Pause' : 'Pausar') : (en ? 'Play' : 'Reproducir'));
 };
 
 const mostrar = (paso) => {
@@ -107,7 +107,7 @@ const mostrar = (paso) => {
   actualizarMarcha();
   despejar();
   if (!escena) {
-    if (paso !== ARMA) imagen.src = `img/3d/${pasos[paso]}.webp`;
+    if (paso !== ARMA) imagen.src = `/img/3d/${en ? 'en/' : ''}${pasos[paso]}.webp`;
     colorear(paso, paso, 1);
   }
 };

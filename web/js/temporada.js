@@ -31,6 +31,6 @@
   document.querySelectorAll('[data-robot]').forEach((robot) => {
     const original = robot.src;
     robot.addEventListener('error', () => { robot.src = original; }, { once: true });
-    robot.src = `img/robot/${imagen}.webp`;
+    robot.src = `/img/robot/${imagen}.webp`;
   });
 })();

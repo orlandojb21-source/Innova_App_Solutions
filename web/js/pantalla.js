@@ -1,6 +1,21 @@
 /* Innova App Solutions — dibuja la app que se ve en el teléfono.
    Los negocios se definen aquí: los usan la portada 3D y "Arma la tuya". */
 
+export const en = document.documentElement.lang === 'en';
+
+const EN = {
+  'Mi tienda': 'My store', 'Vendido hoy': 'Sold today', 'Vender': 'Sell', 'Camisetas': 'T-shirts',
+  'Mi restaurante': 'My restaurant', 'Mesa 4': 'Table 4', 'Enviar a cocina': 'Send to kitchen', 'Hamburguesa': 'Burger',
+  'Papas': 'Fries', 'Mi clínica': 'My clinic', 'Citas de hoy': "Today's visits", 'Nueva cita': 'New booking',
+  'Mi finca': 'My farm', 'Regado hoy': 'Sprayed today', 'Iniciar vuelo': 'Start flight', 'Lote Norte': 'North plot',
+  'Lote Sur': 'South plot', 'Listo': 'Done', 'Mi llantera': 'My tire shop', 'En bodega': 'In stock',
+  'Mi negocio': 'My business', 'Este mes': 'This month', 'Nuevo registro': 'New entry', 'Pendientes': 'Pending',
+  'Listos': 'Done', 'Ventas': 'Sales', 'Inventario': 'Inventory', 'Citas': 'Bookings',
+  'Pedidos': 'Orders', 'Clientes': 'Customers', 'Facturas': 'Invoices', 'Reportes': 'Reports',
+  'Empleados': 'Staff',
+};
+export const t = (texto) => (en && EN[texto]) || texto;
+
 export const NEGOCIOS = {
   tienda: {
     nombre: 'Mi tienda', color: '#8c5bee', dato: 'Vendido hoy', cifra: '$245', accion: 'Vender',
@@ -27,6 +42,14 @@ export const NEGOCIOS = {
     filas: [['Pendientes', '4'], ['Listos', '27']], funciones: ['Clientes', 'Citas', 'Ventas', 'Reportes'],
   },
 };
+
+// Las funciones conservan su nombre en español: es la clave de los íconos y del formulario.
+if (en) {
+  Object.values(NEGOCIOS).forEach((n) => {
+    ['nombre', 'dato', 'accion'].forEach((campo) => { n[campo] = t(n[campo]); });
+    n.filas = n.filas.map((fila) => fila.map(t));
+  });
+}
 
 const ICONOS = {
   Ventas: 'M4 19V5M4 19h16M8 15l4-5 3 3 5-7',
@@ -96,7 +119,7 @@ export function dibujar(ctx, app) {
     ctx.lineJoin = 'round';
     ctx.stroke(new Path2D(ICONOS[nombre]));
     ctx.restore();
-    texto(nombre, x + 98, y + 66, 27, OSCURO, { max: 144 });
+    texto(t(nombre), x + 98, y + 66, 27, OSCURO, { max: 144 });
   });
 
   app.filas.forEach(([nombre, valor], i) => {

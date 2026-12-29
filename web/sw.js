@@ -7,17 +7,18 @@
  * y se refrescan de fondo, para que la segunda visita abra al instante.
  *
  * Al cambiar index.html, el css o el js hay que subir VERSION, y también el
- * "?v22" de los enlaces en index.html y privacidad.html. Si no, quien
+ * "?v23" de los enlaces en index.html, privacidad.html y en/. Si no, quien
  * ya visitó el sitio seguirá viendo los archivos viejos guardados.
  */
 
-const VERSION = 'v22';
+const VERSION = 'v23';
 const CACHE_SITIO = `innova-sitio-${VERSION}`;
 const CACHE_FUENTES = `innova-fuentes-${VERSION}`;
 
 const ESENCIALES = [
   './',
   './index.html',
+  './en/',
   `./css/styles.css?${VERSION}`,
   `./js/main.js?${VERSION}`,
   `./js/temporada.js?${VERSION}`,
@@ -92,7 +93,8 @@ async function redPrimero(peticion) {
     const guardada = await caches.match(peticion);
     if (guardada) return guardada;
 
-    const inicio = await caches.match('./index.html');
+    const enIngles = new URL(peticion.url).pathname.startsWith('/en');
+    const inicio = await caches.match(enIngles ? './en/' : './index.html');
     if (inicio) return inicio;
 
     return new Response(

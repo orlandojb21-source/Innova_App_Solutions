@@ -169,6 +169,12 @@ a:hover { color: #8fe9f7; }
 }
 .navegacion__enlace:hover { color: #fff; }
 
+.idiomas { display: flex; align-items: center; color: var(--texto-suave); font-weight: 600; font-size: 15px; }
+.idiomas a { display: grid; place-items: center; min-width: 44px; min-height: 44px; color: var(--texto-suave); }
+.idiomas span { display: grid; place-items: center; min-width: 40px; min-height: 32px; border-radius: 10px; background: var(--tarjeta); color: #fff; }
+.idiomas a:hover { color: #fff; }
+.idioma-aviso { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 4px 20px; background: var(--tarjeta); font-weight: 600; font-size: 15px; }
+
 .menu-boton {
   display: none;
   place-items: center;
@@ -182,8 +188,8 @@ a:hover { color: #8fe9f7; }
   cursor: pointer;
 }
 
-/* El mismo corte de 860px está en js/main.js. */
-@media (max-width: 860px) {
+/* El mismo corte de 980px está en js/main.js. */
+@media (max-width: 980px) {
   .menu-boton { display: grid; }
   .navegacion {
     display: none;
@@ -202,10 +208,11 @@ a:hover { color: #8fe9f7; }
 }
 
 @media (max-width: 480px) {
-  .encabezado__barra { gap: 8px; min-height: 72px; padding: 0 14px; }
-  .marca { gap: 8px; font-size: 19px; }
-  .marca img { width: 44px; height: 44px; }
-  .boton--nav { min-height: 46px; padding: 0 15px; font-size: 15px; }
+  .encabezado__barra { gap: 6px; min-height: 72px; padding: 0 14px; }
+  .marca { gap: 7px; font-size: 18px; }
+  .marca img { width: 40px; height: 40px; }
+  /* Sin espacio junto al cambio de idioma: el botón fijo de WhatsApp y el pie ya abren lo mismo. */
+  .boton--nav { display: none; }
 }
 
 /* ---------- Portada ---------- */
@@ -329,6 +336,8 @@ a:hover { color: #8fe9f7; }
   line-height: 0.94;
   letter-spacing: -0.045em;
 }
+/* "Your restaurant," es más largo que en español. */
+:lang(en) .escena__titulo { font-size: min(6.4vw, 18vh); }
 .linea { display: block; padding-bottom: 0.14em; margin-bottom: -0.14em; overflow: hidden; white-space: nowrap; }
 /* Sale rápido; el siguiente entra cuando el teléfono va de espaldas. */
 .linea > span { display: inline-block; transform: translateY(112%) rotate(4deg); transition: transform 0.3s ease-in; }
@@ -484,6 +493,7 @@ a:hover { color: #8fe9f7; }
   .opciones { left: 0; right: 0; top: 0; bottom: auto; padding: 14px 22px; overflow-x: auto; scrollbar-width: none; scroll-behavior: smooth; touch-action: pan-x pan-y; }
   .escena { justify-content: flex-start; gap: 14px; padding: 80px 22px 0; }
   .escena__titulo { font-size: min(13.2vw, 11vh); }
+  :lang(en) .escena__titulo { font-size: min(12vw, 11vh); }
   .escena__acciones p { margin-bottom: 0; font-size: 17px; }
   .escena__acciones .boton { min-height: 50px; padding: 0 20px; font-size: 17px; }
 
@@ -697,6 +707,8 @@ a:hover { color: #8fe9f7; }
 .nosotros__cargo { margin-top: 4px; color: var(--celeste); font-weight: 600; }
 .nosotros__texto { max-width: 34em; margin-top: 20px; font-size: clamp(18px, 1.5vw, 21px); }
 
+.nosotros__idiomas { margin-top: 10px; color: var(--claro); font-weight: 600; }
+
 /* ---------- Contacto ---------- */
 
 .cierre {
@@ -859,7 +871,7 @@ a:hover { color: #8fe9f7; }
   .proyecto__hace { margin-block: 10px 4px; }
   .etiquetas { display: none; }
   /* La nota de la captura y el estado comparten renglón. */
-  .proyecto__figura figcaption { text-align: right; }
+  .proyecto__figura figcaption { padding-left: 130px; text-align: right; }
   .proyecto__cuerpo { margin-top: -38px; }
   .testimonio { margin-top: -4px; }
   /* El robot, al lado del título. */

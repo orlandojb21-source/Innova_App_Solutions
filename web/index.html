@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <!--
+  La versión en inglés es en/index.html: todo cambio de texto va en las dos.
+
   Datos de contacto (si cambian, hay que actualizarlos en los lugares indicados):
   · Dominio  innovaapps.app     → canonical, og:url, og:image, robots.txt, sitemap.xml
   · WhatsApp 50767604043        → todos los enlaces wa.me (encabezado, portada, servicios, galerías, cierre y botón fijo)
@@ -15,11 +17,15 @@
 <title>Apps y páginas web a la medida en Panamá | InnovaApps</title>
 <meta name="description" content="Creamos apps, páginas web y sistemas a la medida para negocios en Panamá: tiendas, restaurantes, clínicas, fincas y talleres. Primera conversación gratis.">
 <link rel="canonical" href="https://innovaapps.app/">
+<link rel="alternate" hreflang="es-PA" href="https://innovaapps.app/">
+<link rel="alternate" hreflang="en" href="https://innovaapps.app/en/">
+<link rel="alternate" hreflang="x-default" href="https://innovaapps.app/">
 <meta name="theme-color" content="#050b18">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Innova App Solutions">
 <meta property="og:locale" content="es_PA">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://innovaapps.app/">
 <meta property="og:title" content="Apps y páginas web a la medida en Panamá | InnovaApps">
 <meta property="og:description" content="Creamos apps, páginas web y sistemas a la medida para negocios en Panamá: tiendas, restaurantes, clínicas, fincas y talleres. Primera conversación gratis.">
@@ -36,7 +42,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/styles.css?v22">
+<link rel="stylesheet" href="css/styles.css?v23">
 
 <script type="application/ld+json">
 {
@@ -57,6 +63,13 @@
         "@type": "Person",
         "name": "Orlando Bernal",
         "jobTitle": "Fundador de InnovaApps"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": "+50767604043",
+        "email": "info@innovaapps.app",
+        "availableLanguage": ["es", "en"]
       },
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
@@ -169,6 +182,11 @@
       <a class="navegacion__enlace" href="#nosotros">Nosotros</a>
       <a class="navegacion__enlace" href="#contacto">Contacto</a>
     </nav>
+
+    <div class="idiomas" role="group" aria-label="Idioma">
+      <span aria-current="true">ES</span>
+      <a href="/en/" hreflang="en" lang="en" aria-label="EN, English">EN</a>
+    </div>
 
     <a class="boton boton--nav" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">Escríbenos</a>
 
@@ -473,7 +491,7 @@
           <label class="ficha"><input type="checkbox" name="funcion" value="Empleados"><span>Empleados</span></label>
         </div></fieldset>
         <a class="boton arma__boton" id="arma-enlace" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20armar%20mi%20app." target="_blank" rel="noopener">Quiero esta app</a>
-        <p class="arma__nota">Esta página no guarda nada. <a href="privacidad.html">Privacidad</a></p>
+        <p class="arma__nota">Lo que escribes aquí no se guarda. <a href="privacidad.html">Privacidad</a></p>
       </form>
     </div>
   </section>
@@ -526,6 +544,7 @@
         <h3 class="nosotros__nombre">Orlando Bernal</h3>
         <p class="nosotros__cargo">Fundador de InnovaApps</p>
         <p class="nosotros__texto">Ingeniero en Sistemas Computacionales, con experiencia en servicios administrados de seguridad. En Innova App Solutions hablas directamente con quien construye tu sistema.</p>
+        <p class="nosotros__idiomas">Te atiende en español e inglés.</p>
       </div>
     </div>
   </section>
@@ -546,6 +565,7 @@
         <li><a class="cierre__correo" href="mailto:info@innovaapps.app">info@innovaapps.app</a></li>
         <li>Panamá</li>
         <li>Lunes a sábado, 8:00 a. m. a 5:00 p. m. <span>(hora de Panamá)</span>Domingo cerrado</li>
+        <li>Atendemos en español e inglés.</li>
       </ul>
     </div>
   </div>
@@ -626,8 +646,8 @@
   </div>
 </dialog>
 
-<script src="js/temporada.js?v22" defer></script>
-<script src="js/main.js?v22" defer></script>
-<script src="js/escenario.js?v22" type="module"></script>
+<script src="js/temporada.js?v23" defer></script>
+<script src="js/main.js?v23" defer></script>
+<script src="js/escenario.js?v23" type="module"></script>
 </body>
 </html>

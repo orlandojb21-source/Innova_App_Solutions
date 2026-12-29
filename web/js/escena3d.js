@@ -361,7 +361,7 @@ function telefono(lienzo) {
   // Dorso: lo que se ve a mitad del giro, justo cuando cambia el negocio.
   const dorso = new T.Group();
   dorso.rotation.y = Math.PI;
-  const logo = new T.TextureLoader().load('img/icon-app-512.png');
+  const logo = new T.TextureLoader().load('/img/icon-app-512.png');
   logo.colorSpace = T.SRGBColorSpace;
   dorso.add(pieza(new T.PlaneGeometry(0.95, 0.95), new T.MeshBasicMaterial({ map: logo, transparent: true }), 0, -0.1, 0.103));
   dorso.add(pieza(caja(0.72, 0.72, 0.1, 0.04), negro, -0.55, 1.5, 0.12));
