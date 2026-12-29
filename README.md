@@ -143,11 +143,7 @@ las imágenes de `img/3d/`. Si se cambian los objetos o los colores, hay que reh
 
 ---
 
-## El botón "Entrar"
-
-Abre una ventana con los enlaces a las apps de los clientes; están en `index.html`, en la
-ventana `entrar`. La web solo enlaza: no pide claves ni pasa datos a las apps, y cada app
-revisa quién entra. El panel de facturación no está en la lista porque solo entra el dueño.
+## Seguridad de la web
 
 `web/vercel.json` lleva una lista de sitios permitidos (`Content-Security-Policy`). Si algún
 día se agrega Analytics, un mapa u otro servicio externo, hay que sumarlo ahí o no cargará.

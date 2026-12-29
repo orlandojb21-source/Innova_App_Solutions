@@ -165,7 +165,6 @@ a:hover { color: #8fe9f7; }
   white-space: nowrap;
 }
 .navegacion__enlace:hover { color: #fff; }
-.navegacion__entrar { gap: 8px; padding: 0; border: 0; background: none; font: 600 1em var(--fuente-texto); cursor: pointer; }
 
 .menu-boton {
   display: none;
@@ -692,8 +691,7 @@ a:hover { color: #8fe9f7; }
 @media (max-width: 999px) { .pie { padding-bottom: 184px; } }
 .pie__nombre { color: var(--claro); font: 700 30px/1.3 var(--fuente-titulo); }
 .pie__enlaces { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; }
-.pie__enlaces button { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
-.pie__enlaces a, .pie__enlaces button { display: inline-flex; align-items: center; min-height: 44px; color: var(--texto); }
+.pie__enlaces a { display: inline-flex; align-items: center; min-height: 44px; color: var(--texto); }
 
 /* ---------- Página de texto (política de privacidad) ---------- */
 
@@ -739,24 +737,6 @@ a:hover { color: #8fe9f7; }
   color: var(--oscuro);
   cursor: pointer;
 }
-
-.ventana--chica { width: min(480px, calc(100% - 24px)); }
-.accesos { display: grid; gap: 12px; }
-.acceso {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2px 16px;
-  min-height: 64px;
-  padding: 12px 20px;
-  border-radius: 18px;
-  background: var(--fondo);
-  color: var(--texto-suave);
-  font-size: 15px;
-}
-.acceso strong { color: #fff; font-size: 19px; }
-.acceso:hover { color: var(--celeste); }
 
 .capturas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
 .captura { border-radius: 14px; overflow: auto; }

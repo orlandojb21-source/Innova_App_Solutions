@@ -26,7 +26,7 @@
 
     // Al tocar cualquier enlace el menú se cierra, si no tapa la sección destino.
     navegacion.addEventListener('click', (evento) => {
-      if (evento.target.closest('a, button')) cerrarMenu();
+      if (evento.target.closest('a')) cerrarMenu();
     });
 
     document.addEventListener('keydown', (evento) => {
