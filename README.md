@@ -11,14 +11,15 @@ Innova App Solutions/
 │   ├── privacidad.html     política de privacidad (enlazada en el pie)
 │   ├── css/styles.css      todos los estilos
 │   ├── js/main.js          menú móvil, galerías, video e instalación
-│   ├── js/escenario.js     la portada y "Arma la tuya"
+│   ├── js/escenario.js     el banner 3D y "Arma la tuya"
 │   ├── js/pantalla.js      lo que se ve en el teléfono de cada negocio
 │   ├── js/escena3d.js      el teléfono y los objetos en 3D
 │   ├── js/vendor/          Three.js r170, la librería de 3D (licencia MIT)
 │   ├── js/temporada.js     viste al robot según la fecha
 │   ├── img/                logo, íconos e imagen para compartir
-│   │   ├── 3d/             la portada en imagen, para equipos sin 3D
-│   │   ├── escenas/        las ilustraciones de los proyectos
+│   │   ├── 3d/             el banner en imagen, para equipos sin 3D
+│   │   ├── portada/        el sistema que se ve en la laptop
+│   │   ├── proyectos/      cada proyecto con su sistema de fondo, con datos ficticios
 │   │   ├── robot/          el robot con cada disfraz
 │   │   └── demos/          capturas de los sistemas para clínicas
 │   ├── video/              el video corto
@@ -119,24 +120,33 @@ Si algún día cambian, hay que actualizarlos en estos archivos:
 |---|---|---|
 | Dominio | `innovaapps.app` | `index.html`, `robots.txt`, `sitemap.xml` |
 | WhatsApp | `50767604043` | `index.html` (todos los enlaces `wa.me` y datos para Google) |
-| Correo | `info@innovaapps.app` | `index.html` (enlace `mailto` y datos para Google) |
+| Correo | `info@innovaapps.app` | `index.html` (contacto, pie y datos para Google) |
+| Horario | Lunes a sábado, 8:00 a. m. a 5:00 p. m. | `index.html` (contacto y datos para Google) |
+| Instagram y Facebook | enlaces del pie | `index.html` (pie y datos para Google), `privacidad.html` |
 
 La página legal `web/privacidad.html` también lleva el WhatsApp y el correo. Hay que
 actualizarla, con su fecha, si la web empieza a usar formularios, Analytics, Pixel u
 otro servicio que reciba datos de los visitantes.
 
 La **imagen de vista previa**, la que se ve al compartir el enlace por WhatsApp o
-Facebook, es `web/img/og-innovaapps.jpg` (1200×630 px). WhatsApp y Facebook guardan
+Facebook, es `web/img/og-empresa.jpg` (1200×630 px). WhatsApp y Facebook guardan
 la anterior por un tiempo: si se cambia, conviene hacerlo con otro nombre de archivo
 y actualizar la etiqueta `og:image`.
 
 ---
 
-## La portada 3D y "Arma la tuya"
+## Orden de la página
+
+Portada, Proyectos, Sistemas para clínicas, Servicios, banner 3D ("Míralo en tu tipo de
+negocio"), Cómo trabajamos, Quiénes somos, Video, Contacto y pie.
+
+---
+
+## El banner 3D y "Arma la tuya"
 
 Es un solo banner: cambia de negocio cada 6 segundos. Solo se detiene con el botón de
-pausa o mientras alguien arma su app. El 3D se carga después de que la
-página ya se ve; si el equipo no lo soporta o tiene activado el ahorro de datos, quedan
+pausa o mientras alguien arma su app. El 3D se descarga solo
+al acercarse al banner; si el equipo no lo soporta o tiene activado el ahorro de datos, quedan
 las imágenes de `img/3d/`. Si se cambian los objetos o los colores, hay que rehacerlas.
 
 "Arma la tuya" no guarda ni envía nada: solo escribe el mensaje de WhatsApp.
@@ -171,7 +181,7 @@ que ajustar ahí los segundos y en `styles.css` la posición).
 Para agregar una temporada: guarda la imagen ahí, de 795×840 px y con fondo
 transparente, y agrega una línea a la lista al inicio del archivo.
 
-Si cambias el css o el js, sube `VERSION` en `sw.js` y el `?v16` de los enlaces en `index.html` y
+Si cambias el css o el js, sube `VERSION` en `sw.js` y el `?v17` de los enlaces en `index.html` y
 `privacidad.html`; si no, algunos navegadores seguirán con el archivo viejo.
 
 Para ver un disfraz sin esperar la fecha: `innovaapps.app/?temporada=navidad`
@@ -182,7 +192,7 @@ Para ver un disfraz sin esperar la fecha: `innovaapps.app/?temporada=navidad`
 ## La web es una PWA instalable
 
 Es a propósito: la propuesta de venta es "hacemos PWAs", así que el sitio es uno.
-La franja *Esta página es una app* deja que el visitante la instale y lo compruebe.
+El enlace *Instalar esta página como app*, en el pie, deja que el visitante la instale y lo compruebe.
 
 Tres cosas que conviene no romper:
 
