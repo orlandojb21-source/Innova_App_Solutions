@@ -1,6 +1,6 @@
 /* Innova App Solutions — comportamiento del sitio público.
    Sin dependencias externas: menú móvil, estado del encabezado,
-   galerías, video en bucle, año del pie y el bloque de
+   galerías, año del pie y el bloque de
    instalación, que es la demostración de qué es una PWA. */
 
 (function () {
@@ -76,51 +76,6 @@
       boton.scrollIntoView({ block: 'nearest', inline: 'start' });
     });
   });
-
-  /* ---------- Video en bucle ---------- */
-
-  const video = document.getElementById('video-bucle');
-  const botonVideo = document.getElementById('video-pausa');
-
-  if (video && botonVideo) {
-    // El atributo solo no basta: sin esto algunos navegadores bloquean el arranque.
-    video.muted = true;
-
-    let detenido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Si el navegador no lo permite, quedan la portada y el botón "Reproducir".
-    const reproducir = () => video.play().catch(() => {});
-
-    const actualizarBoton = () => {
-      botonVideo.classList.toggle('esta-reproduciendo', !video.paused);
-      botonVideo.setAttribute('aria-label', video.paused ? 'Reproducir video' : 'Pausar video');
-    };
-    video.addEventListener('play', actualizarBoton);
-    video.addEventListener('pause', actualizarBoton);
-
-    botonVideo.addEventListener('click', () => {
-      detenido = !video.paused;
-      if (detenido) video.pause();
-      else reproducir();
-    });
-
-    // El gorro de Navidad aparece con el robot: en la portada y al final (11,3 a 13,95 s).
-    const gorro = document.getElementById('video-gorro');
-    const ponerGorro = () => {
-      const segundo = video.currentTime;
-      gorro.classList.toggle('esta-puesto', !video.played.length || (segundo > 11.3 && segundo < 13.95));
-      if (!video.paused) requestAnimationFrame(ponerGorro);
-    };
-    if (gorro && !gorro.hidden) {
-      video.addEventListener('play', ponerGorro);
-      ponerGorro();
-    }
-
-    new IntersectionObserver(([entrada]) => {
-      if (!entrada.isIntersecting) video.pause();
-      else if (!detenido) reproducir();
-    }, { threshold: 0.35 }).observe(video);
-  }
 
   /* ---------- Año en el pie ---------- */
 

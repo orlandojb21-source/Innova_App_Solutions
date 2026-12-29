@@ -59,9 +59,6 @@ self.addEventListener('fetch', (evento) => {
 
   if (peticion.method !== 'GET') return;
 
-  // El navegador pide el video por partes (respuesta 206) y la caché no las admite.
-  if (peticion.destination === 'video' || peticion.headers.has('range')) return;
-
   const url = new URL(peticion.url);
 
   // Google Fonts: el archivo nunca cambia, así que sirve del caché y se

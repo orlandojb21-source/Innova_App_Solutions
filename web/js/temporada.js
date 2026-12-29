@@ -33,12 +33,4 @@
     robot.addEventListener('error', () => { robot.src = original; }, { once: true });
     robot.src = `img/robot/${imagen}.webp`;
   });
-
-  // En la oficina y en el video el robot está dentro de la imagen: solo hay gorro de Navidad.
-  if (imagen === 'navidad') {
-    const oficina = document.querySelector('.oficina source');
-    if (oficina) oficina.srcset = 'img/oficina-ancha-navidad.webp';
-    const gorro = document.getElementById('video-gorro');
-    if (gorro) gorro.hidden = false;
-  }
 })();
