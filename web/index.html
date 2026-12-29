@@ -146,11 +146,10 @@
     </a>
 
     <nav class="navegacion" id="navegacion" aria-label="Navegación principal">
-      <a class="navegacion__enlace" href="#arma">Arma tu app</a>
-      <a class="navegacion__enlace" href="#demos">Trabajos</a>
+      <a class="navegacion__enlace" href="#proyectos">Proyectos</a>
       <a class="navegacion__enlace" href="#servicios">Servicios</a>
-      <a class="navegacion__enlace" href="#proceso">Cómo funciona</a>
-      <a class="navegacion__enlace" href="#video">Video</a>
+      <a class="navegacion__enlace" href="#proceso">Cómo trabajamos</a>
+      <a class="navegacion__enlace" href="#contacto">Contacto</a>
     </nav>
 
     <a class="boton boton--nav" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">Escríbenos</a>
@@ -163,129 +162,74 @@
 
 <main id="contenido">
 
-  <!-- ====================== PORTADA 3D ======================
-       Un solo banner: los negocios y "Arma la tuya" cambian dentro de él con
-       js/escenario.js. Sin 3D se ve la imagen fija. Datos: js/pantalla.js -->
-  <section class="escenario" id="inicio">
-    <div class="escenario__fijo" aria-hidden="true">
-      <div class="escenario__marco"></div>
-      <div class="escenario__marco escenario__marco--arma"></div>
-      <img class="escena__imagen" id="escena-imagen" src="img/3d/tienda.webp" width="1100" height="1100" fetchpriority="high" alt="">
-      <canvas class="escenario__lienzo" id="lienzo-3d"></canvas>
-    </div>
-
-    <div class="opciones" role="group" aria-label="Elige un negocio">
-      <button class="opcion" type="button" aria-pressed="true">Tienda</button>
-      <button class="opcion" type="button" aria-pressed="false">Restaurante</button>
-      <button class="opcion" type="button" aria-pressed="false">Clínica</button>
-      <button class="opcion" type="button" aria-pressed="false">Finca</button>
-      <button class="opcion" type="button" aria-pressed="false">Llantera</button>
-      <button class="opcion" type="button" aria-pressed="false">Arma la tuya</button>
-      <button class="opciones__pausa" id="banner-pausa" type="button" aria-label="Pausar">
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="opciones__icono-pausa" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="opciones__icono-play" d="M5 2l13 8-13 8z"/></svg>
-      </button>
-    </div>
-
-    <div class="escena esta-activa" data-negocio="tienda">
-      <h1 class="escena__titulo">
-        <span class="solo-lectores">Tu negocio, en una app</span>
-        <span aria-hidden="true"><span class="linea"><span>Tu tienda,</span></span> <span class="linea"><span>en una app.</span></span></span>
-      </h1>
-      <div class="escena__acciones">
-        <p>Apps a la medida para negocios en Panamá.</p>
-        <a class="boton boton--oscuro" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20tienda%20de%20ropa." target="_blank" rel="noopener">Quiero la mía</a>
-        <a class="boton boton--claro" href="#arma">Ármala aquí</a>
+  <!-- ====================== PORTADA ====================== -->
+  <section class="portada" id="inicio">
+    <div class="contenedor portada__contenido">
+      <div class="portada__texto">
+        <h1 class="portada__titulo">Sistemas y apps a la medida para tu negocio</h1>
+        <p class="portada__linea">Los diseñamos y los construimos contigo. En Panamá.</p>
+        <div class="portada__botones">
+          <a class="boton" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">Cuéntanos tu proyecto</a>
+          <a class="boton boton--borde" href="#proyectos">Ver proyectos</a>
+        </div>
       </div>
-    </div>
-
-    <div class="escena" data-negocio="restaurante">
-      <h2 class="escena__titulo"><span class="linea"><span>Tu restaurante,</span></span> <span class="linea"><span>en una app.</span></span></h2>
-      <div class="escena__acciones">
-        <p>Del pedido a la cocina, sin papel.</p>
-        <a class="boton boton--oscuro" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20restaurante." target="_blank" rel="noopener">Quiero la mía</a>
-        <a class="boton boton--claro" href="#arma">Ármala aquí</a>
-      </div>
-    </div>
-
-    <div class="escena" data-negocio="clinica">
-      <h2 class="escena__titulo"><span class="linea"><span>Tu clínica,</span></span> <span class="linea"><span>en una app.</span></span></h2>
-      <div class="escena__acciones">
-        <p>Citas y expedientes en orden.</p>
-        <a class="boton boton--oscuro" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20cl%C3%ADnica." target="_blank" rel="noopener">Quiero la mía</a>
-        <a class="boton boton--claro" href="#arma">Ármala aquí</a>
-      </div>
-    </div>
-
-    <div class="escena" data-negocio="finca">
-      <h2 class="escena__titulo"><span class="linea"><span>Tu finca,</span></span> <span class="linea"><span>en una app.</span></span></h2>
-      <div class="escena__acciones">
-        <p>Cada lote, desde tu celular.</p>
-        <a class="boton boton--oscuro" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20finca." target="_blank" rel="noopener">Quiero la mía</a>
-        <a class="boton boton--claro" href="#arma">Ármala aquí</a>
-      </div>
-    </div>
-
-    <div class="escena" data-negocio="llantera">
-      <h2 class="escena__titulo"><span class="linea"><span>Tu llantera,</span></span> <span class="linea"><span>en una app.</span></span></h2>
-      <div class="escena__acciones">
-        <p>Cada medida y cuántas quedan.</p>
-        <a class="boton boton--oscuro" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20llantera." target="_blank" rel="noopener">Quiero la mía</a>
-        <a class="boton boton--claro" href="#arma">Ármala aquí</a>
-      </div>
-    </div>
-
-    <!-- Arma la tuya -->
-    <div class="escena arma" id="arma" data-negocio="tienda">
-      <canvas class="arma__previa" id="arma-previa" width="600" height="1240" role="img" aria-label="Vista previa de tu app"></canvas>
-      <form class="arma__panel" id="arma-formulario" autocomplete="off">
-        <h2 class="arma__titulo">Arma la tuya</h2>
-        <label class="arma__campo">
-          <span class="solo-lectores">Nombre de tu negocio</span>
-          <input type="text" name="nombre" maxlength="24" placeholder="Nombre de tu negocio" enterkeyhint="done">
-        </label>
-        <fieldset class="arma__grupo"><legend>Negocio</legend><div class="arma__fila">
-          <label class="ficha"><input type="radio" name="tipo" value="tienda" checked><span>Tienda</span></label>
-          <label class="ficha"><input type="radio" name="tipo" value="restaurante"><span>Restaurante</span></label>
-          <label class="ficha"><input type="radio" name="tipo" value="clinica"><span>Clínica</span></label>
-          <label class="ficha"><input type="radio" name="tipo" value="finca"><span>Finca</span></label>
-          <label class="ficha"><input type="radio" name="tipo" value="llantera"><span>Taller</span></label>
-          <label class="ficha"><input type="radio" name="tipo" value="otro"><span>Otro</span></label>
-        </div></fieldset>
-        <fieldset class="arma__grupo"><legend>Color</legend><div class="arma__fila">
-          <label class="muestra" style="--muestra: #8c5bee"><input type="radio" name="color" value="#8c5bee" checked><span class="solo-lectores">Morado</span></label>
-          <label class="muestra" style="--muestra: #ed4931"><input type="radio" name="color" value="#ed4931"><span class="solo-lectores">Rojo</span></label>
-          <label class="muestra" style="--muestra: #14a0b8"><input type="radio" name="color" value="#14a0b8"><span class="solo-lectores">Turquesa</span></label>
-          <label class="muestra" style="--muestra: #469b1f"><input type="radio" name="color" value="#469b1f"><span class="solo-lectores">Verde</span></label>
-          <label class="muestra" style="--muestra: #ee9626"><input type="radio" name="color" value="#ee9626"><span class="solo-lectores">Naranja</span></label>
-          <label class="muestra" style="--muestra: #e8609a"><input type="radio" name="color" value="#e8609a"><span class="solo-lectores">Rosado</span></label>
-        </div></fieldset>
-        <fieldset class="arma__grupo"><legend>Qué necesitas <small>(hasta 4)</small></legend><div class="arma__fila">
-          <label class="ficha"><input type="checkbox" name="funcion" value="Ventas" checked><span>Ventas</span></label>
-          <label class="ficha"><input type="checkbox" name="funcion" value="Inventario" checked><span>Inventario</span></label>
-          <label class="ficha"><input type="checkbox" name="funcion" value="Citas"><span>Citas</span></label>
-          <label class="ficha"><input type="checkbox" name="funcion" value="Pedidos"><span>Pedidos</span></label>
-          <label class="ficha"><input type="checkbox" name="funcion" value="Clientes" checked><span>Clientes</span></label>
-          <label class="ficha"><input type="checkbox" name="funcion" value="Facturas" checked><span>Facturas</span></label>
-          <label class="ficha"><input type="checkbox" name="funcion" value="Reportes"><span>Reportes</span></label>
-          <label class="ficha"><input type="checkbox" name="funcion" value="Empleados"><span>Empleados</span></label>
-        </div></fieldset>
-        <a class="boton arma__boton" id="arma-enlace" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20armar%20mi%20app." target="_blank" rel="noopener">Quiero esta app</a>
-        <p class="arma__nota">Esta página no guarda nada. <a href="privacidad.html">Privacidad</a></p>
-      </form>
+      <figure class="portada__figura">
+        <div class="laptop">
+          <img src="img/portada/panel-960.webp" srcset="img/portada/panel-640.webp 640w, img/portada/panel-960.webp 960w, img/portada/panel-1440.webp 1440w" sizes="(max-width: 900px) 92vw, (max-width: 1320px) 53vw, 690px" width="1440" height="900" fetchpriority="high" alt="Panel de un sistema para clínica: citas del día, pacientes, cobros y alertas">
+        </div>
+        <figcaption class="nota">Sistema de demostración con datos ficticios.</figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- ====================== CINTA ====================== -->
-  <div class="cinta">
-    <div class="cinta__franja">
-      <div class="cinta__pista">
-        <p>Apps&ensp;•&ensp;Páginas web&ensp;•&ensp;Inventario&ensp;•&ensp;Citas&ensp;•&ensp;Pedidos&ensp;•&ensp;Facturación&ensp;•</p>
-        <p aria-hidden="true">Apps&ensp;•&ensp;Páginas web&ensp;•&ensp;Inventario&ensp;•&ensp;Citas&ensp;•&ensp;Pedidos&ensp;•&ensp;Facturación&ensp;•</p>
-        <p aria-hidden="true">Apps&ensp;•&ensp;Páginas web&ensp;•&ensp;Inventario&ensp;•&ensp;Citas&ensp;•&ensp;Pedidos&ensp;•&ensp;Facturación&ensp;•</p>
-        <p aria-hidden="true">Apps&ensp;•&ensp;Páginas web&ensp;•&ensp;Inventario&ensp;•&ensp;Citas&ensp;•&ensp;Pedidos&ensp;•&ensp;Facturación&ensp;•</p>
+  <!-- ====================== PROYECTOS ======================
+       Al tener capturas con datos ficticios: van en img/proyectos/ (1440×900) y se quita "Imagen ilustrativa". -->
+  <section class="seccion" id="proyectos">
+    <div class="contenedor">
+      <h2 class="seccion__titulo">Proyectos</h2>
+      <div class="proyectos">
+        <article class="proyecto">
+          <figure class="proyecto__figura">
+            <img src="img/escenas/finca.webp" width="1760" height="990" loading="lazy" alt="Ilustración de un dron regando un cultivo">
+            <figcaption>Imagen ilustrativa</figcaption>
+          </figure>
+          <div class="proyecto__cuerpo">
+            <p class="estado estado--uso">En uso</p>
+            <h3 class="proyecto__titulo">Agro Sky</h3>
+            <p class="proyecto__tipo">Agricultura</p>
+            <p class="proyecto__hace">Riego con drones.</p>
+            <a class="proyecto__enlace" href="https://agroskypty.app" target="_blank" rel="noopener">agroskypty.app ↗</a>
+          </div>
+        </article>
+        <article class="proyecto">
+          <figure class="proyecto__figura">
+            <img src="img/escenas/terapista.webp" width="1760" height="990" loading="lazy" alt="Ilustración de una terapista atendiendo a un paciente en una camilla, junto a un celular con las sesiones del día">
+            <figcaption>Imagen ilustrativa</figcaption>
+          </figure>
+          <div class="proyecto__cuerpo">
+            <p class="estado estado--uso">En uso</p>
+            <h3 class="proyecto__titulo">Terapista</h3>
+            <p class="proyecto__tipo">Terapias</p>
+            <p class="proyecto__hace">Agenda de terapias.</p>
+            <a class="proyecto__enlace" href="https://terapista.medcontrol.app" target="_blank" rel="noopener">terapista.medcontrol.app ↗</a>
+          </div>
+        </article>
+        <article class="proyecto">
+          <figure class="proyecto__figura">
+            <img src="img/escenas/clinica.webp" width="1760" height="990" loading="lazy" alt="Ilustración de un estetoscopio y medicinas junto a un celular">
+            <figcaption>Imagen ilustrativa</figcaption>
+          </figure>
+          <div class="proyecto__cuerpo">
+            <p class="estado">En desarrollo</p>
+            <h3 class="proyecto__titulo">Control Médico</h3>
+            <p class="proyecto__tipo">Clínicas</p>
+            <p class="proyecto__hace">Citas y expedientes.</p>
+            <a class="proyecto__enlace" href="https://medico.medcontrol.app" target="_blank" rel="noopener">medico.medcontrol.app ↗</a>
+          </div>
+        </article>
       </div>
     </div>
-  </div>
+  </section>
 
   <!-- ====================== HECHAS A TU MEDIDA ====================== -->
   <section class="seccion" id="demos">
@@ -302,40 +246,6 @@
         </button>
       </div>
       <p class="nota">Capturas con datos ficticios.</p>
-    </div>
-  </section>
-
-  <!-- ====================== PROYECTOS ====================== -->
-  <section class="seccion" id="proyectos">
-    <div class="contenedor">
-      <h2 class="seccion__titulo">Proyectos reales</h2>
-      <div class="rejilla proyectos">
-        <article class="proyecto">
-          <img class="proyecto__imagen" src="img/escenas/finca.webp" width="1760" height="990" loading="lazy" alt="Ilustración de un dron regando un cultivo">
-          <div class="proyecto__cuerpo">
-            <h3 class="proyecto__titulo">Agro Sky</h3>
-            <p>Riego con drones</p>
-            <a class="proyecto__enlace" href="https://agroskypty.app" target="_blank" rel="noopener">agroskypty.app ↗</a>
-          </div>
-        </article>
-        <article class="proyecto">
-          <img class="proyecto__imagen" src="img/escenas/clinica.webp" width="1760" height="990" loading="lazy" alt="Ilustración de un estetoscopio y medicinas junto a un celular">
-          <div class="proyecto__cuerpo">
-            <h3 class="proyecto__titulo">Control Médico</h3>
-            <p>Citas y expedientes</p>
-            <a class="proyecto__enlace" href="https://medico.medcontrol.app" target="_blank" rel="noopener">medico.medcontrol.app ↗</a>
-          </div>
-        </article>
-        <article class="proyecto">
-          <img class="proyecto__imagen" src="img/escenas/terapista.webp" width="1760" height="990" loading="lazy" alt="Ilustración de una terapista atendiendo a un paciente en una camilla, junto a un celular con las sesiones del día">
-          <div class="proyecto__cuerpo">
-            <h3 class="proyecto__titulo">Terapista</h3>
-            <p>Agenda de terapias</p>
-            <a class="proyecto__enlace" href="https://terapista.medcontrol.app" target="_blank" rel="noopener">terapista.medcontrol.app ↗</a>
-          </div>
-        </article>
-      </div>
-      <p class="nota">Imágenes ilustrativas.</p>
     </div>
   </section>
 
@@ -421,10 +331,122 @@
     </div>
   </section>
 
+  <!-- ====================== BANNER 3D ======================
+       Un solo banner: los negocios y "Arma la tuya" cambian dentro de él con
+       js/escenario.js. Sin 3D se ve la imagen fija. Datos: js/pantalla.js -->
+  <div class="seccion contenedor">
+    <h2 class="seccion__titulo" id="negocios-titulo">Míralo en tu tipo de negocio</h2>
+  </div>
+  <section class="escenario" id="negocios" aria-labelledby="negocios-titulo">
+    <div class="escenario__fijo" aria-hidden="true">
+      <div class="escenario__marco"></div>
+      <div class="escenario__marco escenario__marco--arma"></div>
+      <img class="escena__imagen" id="escena-imagen" src="img/3d/tienda.webp" width="1100" height="1100" loading="lazy" alt="">
+      <canvas class="escenario__lienzo" id="lienzo-3d"></canvas>
+    </div>
+
+    <div class="opciones" role="group" aria-label="Elige un negocio">
+      <button class="opcion" type="button" aria-pressed="true">Tienda</button>
+      <button class="opcion" type="button" aria-pressed="false">Restaurante</button>
+      <button class="opcion" type="button" aria-pressed="false">Clínica</button>
+      <button class="opcion" type="button" aria-pressed="false">Finca</button>
+      <button class="opcion" type="button" aria-pressed="false">Llantera</button>
+      <button class="opcion" type="button" aria-pressed="false">Arma la tuya</button>
+      <button class="opciones__pausa" id="banner-pausa" type="button" aria-label="Pausar">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="opciones__icono-pausa" d="M4 3h4v14H4zM12 3h4v14h-4z"/><path class="opciones__icono-play" d="M5 2l13 8-13 8z"/></svg>
+      </button>
+    </div>
+
+    <div class="escena esta-activa" data-negocio="tienda">
+      <h2 class="escena__titulo"><span class="linea"><span>Tu tienda,</span></span> <span class="linea"><span>en una app.</span></span></h2>
+      <div class="escena__acciones">
+        <p>Apps a la medida para negocios en Panamá.</p>
+        <a class="boton boton--oscuro" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20tienda%20de%20ropa." target="_blank" rel="noopener">Quiero la mía</a>
+        <a class="boton boton--claro" href="#arma">Ármala aquí</a>
+      </div>
+    </div>
+
+    <div class="escena" data-negocio="restaurante">
+      <h2 class="escena__titulo"><span class="linea"><span>Tu restaurante,</span></span> <span class="linea"><span>en una app.</span></span></h2>
+      <div class="escena__acciones">
+        <p>Del pedido a la cocina, sin papel.</p>
+        <a class="boton boton--oscuro" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20restaurante." target="_blank" rel="noopener">Quiero la mía</a>
+        <a class="boton boton--claro" href="#arma">Ármala aquí</a>
+      </div>
+    </div>
+
+    <div class="escena" data-negocio="clinica">
+      <h2 class="escena__titulo"><span class="linea"><span>Tu clínica,</span></span> <span class="linea"><span>en una app.</span></span></h2>
+      <div class="escena__acciones">
+        <p>Citas y expedientes en orden.</p>
+        <a class="boton boton--oscuro" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20cl%C3%ADnica." target="_blank" rel="noopener">Quiero la mía</a>
+        <a class="boton boton--claro" href="#arma">Ármala aquí</a>
+      </div>
+    </div>
+
+    <div class="escena" data-negocio="finca">
+      <h2 class="escena__titulo"><span class="linea"><span>Tu finca,</span></span> <span class="linea"><span>en una app.</span></span></h2>
+      <div class="escena__acciones">
+        <p>Cada lote, desde tu celular.</p>
+        <a class="boton boton--oscuro" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20finca." target="_blank" rel="noopener">Quiero la mía</a>
+        <a class="boton boton--claro" href="#arma">Ármala aquí</a>
+      </div>
+    </div>
+
+    <div class="escena" data-negocio="llantera">
+      <h2 class="escena__titulo"><span class="linea"><span>Tu llantera,</span></span> <span class="linea"><span>en una app.</span></span></h2>
+      <div class="escena__acciones">
+        <p>Cada medida y cuántas quedan.</p>
+        <a class="boton boton--oscuro" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20una%20app%20para%20mi%20llantera." target="_blank" rel="noopener">Quiero la mía</a>
+        <a class="boton boton--claro" href="#arma">Ármala aquí</a>
+      </div>
+    </div>
+
+    <!-- Arma la tuya -->
+    <div class="escena arma" id="arma" data-negocio="tienda">
+      <canvas class="arma__previa" id="arma-previa" width="600" height="1240" role="img" aria-label="Vista previa de tu app"></canvas>
+      <form class="arma__panel" id="arma-formulario" autocomplete="off">
+        <h2 class="arma__titulo">Arma la tuya</h2>
+        <label class="arma__campo">
+          <span class="solo-lectores">Nombre de tu negocio</span>
+          <input type="text" name="nombre" maxlength="24" placeholder="Nombre de tu negocio" enterkeyhint="done">
+        </label>
+        <fieldset class="arma__grupo"><legend>Negocio</legend><div class="arma__fila">
+          <label class="ficha"><input type="radio" name="tipo" value="tienda" checked><span>Tienda</span></label>
+          <label class="ficha"><input type="radio" name="tipo" value="restaurante"><span>Restaurante</span></label>
+          <label class="ficha"><input type="radio" name="tipo" value="clinica"><span>Clínica</span></label>
+          <label class="ficha"><input type="radio" name="tipo" value="finca"><span>Finca</span></label>
+          <label class="ficha"><input type="radio" name="tipo" value="llantera"><span>Taller</span></label>
+          <label class="ficha"><input type="radio" name="tipo" value="otro"><span>Otro</span></label>
+        </div></fieldset>
+        <fieldset class="arma__grupo"><legend>Color</legend><div class="arma__fila">
+          <label class="muestra" style="--muestra: #8c5bee"><input type="radio" name="color" value="#8c5bee" checked><span class="solo-lectores">Morado</span></label>
+          <label class="muestra" style="--muestra: #ed4931"><input type="radio" name="color" value="#ed4931"><span class="solo-lectores">Rojo</span></label>
+          <label class="muestra" style="--muestra: #14a0b8"><input type="radio" name="color" value="#14a0b8"><span class="solo-lectores">Turquesa</span></label>
+          <label class="muestra" style="--muestra: #469b1f"><input type="radio" name="color" value="#469b1f"><span class="solo-lectores">Verde</span></label>
+          <label class="muestra" style="--muestra: #ee9626"><input type="radio" name="color" value="#ee9626"><span class="solo-lectores">Naranja</span></label>
+          <label class="muestra" style="--muestra: #e8609a"><input type="radio" name="color" value="#e8609a"><span class="solo-lectores">Rosado</span></label>
+        </div></fieldset>
+        <fieldset class="arma__grupo"><legend>Qué necesitas <small>(hasta 4)</small></legend><div class="arma__fila">
+          <label class="ficha"><input type="checkbox" name="funcion" value="Ventas" checked><span>Ventas</span></label>
+          <label class="ficha"><input type="checkbox" name="funcion" value="Inventario" checked><span>Inventario</span></label>
+          <label class="ficha"><input type="checkbox" name="funcion" value="Citas"><span>Citas</span></label>
+          <label class="ficha"><input type="checkbox" name="funcion" value="Pedidos"><span>Pedidos</span></label>
+          <label class="ficha"><input type="checkbox" name="funcion" value="Clientes" checked><span>Clientes</span></label>
+          <label class="ficha"><input type="checkbox" name="funcion" value="Facturas" checked><span>Facturas</span></label>
+          <label class="ficha"><input type="checkbox" name="funcion" value="Reportes"><span>Reportes</span></label>
+          <label class="ficha"><input type="checkbox" name="funcion" value="Empleados"><span>Empleados</span></label>
+        </div></fieldset>
+        <a class="boton arma__boton" id="arma-enlace" href="https://wa.me/50767604043?text=Hola%2C%20InnovaApps.%20Quiero%20armar%20mi%20app." target="_blank" rel="noopener">Quiero esta app</a>
+        <p class="arma__nota">Esta página no guarda nada. <a href="privacidad.html">Privacidad</a></p>
+      </form>
+    </div>
+  </section>
+
   <!-- ====================== TRES PASOS ====================== -->
   <section class="seccion" id="proceso">
     <div class="contenedor">
-      <h2 class="solo-lectores">Cómo funciona</h2>
+      <h2 class="solo-lectores">Cómo trabajamos</h2>
       <ol class="rejilla">
         <li class="paso">
           <svg aria-hidden="true" width="120" height="120" viewBox="0 0 120 120" fill="none"><path d="M12 22h72a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10H46L26 94V76H12A10 10 0 0 1 2 66V32a10 10 0 0 1 10-10z" fill="#2f8fef"/><circle cx="28" cy="49" r="6" fill="#fff"/><circle cx="48" cy="49" r="6" fill="#fff"/><circle cx="68" cy="49" r="6" fill="#fff"/><path d="M104 56h4a10 10 0 0 1 10 10v26a10 10 0 0 1-10 10h-6v14l-16-14H62a10 10 0 0 1-10-10v-6h34a18 18 0 0 0 18-18z" fill="#22d3ee"/></svg>

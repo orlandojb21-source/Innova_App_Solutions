@@ -1,11 +1,11 @@
-/* Innova App Solutions — portada 3D y "Arma la tuya".
+/* Innova App Solutions — banner 3D y "Arma la tuya".
    Funciona sin 3D: se ve la imagen fija de cada negocio y la app armada se
    dibuja en un teléfono plano. Nada de lo que se escribe se guarda ni se envía
    hasta que la persona toca el botón de WhatsApp. */
 
 import { NEGOCIOS, ANCHO, ALTO, dibujar } from './pantalla.js';
 
-const escenario = document.getElementById('inicio');
+const escenario = document.getElementById('negocios');
 const formulario = document.getElementById('arma-formulario');
 const enlace = document.getElementById('arma-enlace');
 const previa = document.getElementById('arma-previa');
@@ -163,7 +163,7 @@ new IntersectionObserver(([entrada]) => {
 const recargada = performance.getEntriesByType('navigation')[0]?.type === 'reload';
 mostrar(window.location.hash === '#arma' && !recargada ? ARMA : 0);
 
-/* ---------- 3D: después de que la página ya se ve ---------- */
+/* ---------- 3D: al acercarse al banner ---------- */
 
 async function iniciar3d() {
   const lienzoApp = document.createElement('canvas');
@@ -192,16 +192,10 @@ async function iniciar3d() {
 }
 
 if (window.WebGL2RenderingContext && !navigator.connection?.saveData) {
-  // Empieza con el primer gesto o a los 3,5 s: hasta entonces la imagen fija ocupa
-  // el mismo lugar y los botones responden sin esperar al 3D.
-  const gestos = ['pointermove', 'pointerdown', 'wheel', 'scroll', 'keydown'];
-  let empezado = false;
-  const empezar = () => {
-    if (empezado) return;
-    empezado = true;
-    gestos.forEach((gesto) => window.removeEventListener(gesto, empezar));
+  // Se descarga solo al acercarse al banner; hasta entonces va la imagen fija.
+  new IntersectionObserver(([entrada], observador) => {
+    if (!entrada.isIntersecting) return;
+    observador.disconnect();
     iniciar3d().catch(() => {});
-  };
-  gestos.forEach((gesto) => window.addEventListener(gesto, empezar, { passive: true }));
-  window.addEventListener('load', () => setTimeout(empezar, 3500));
+  }, { rootMargin: '600px' }).observe(escenario);
 }

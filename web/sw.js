@@ -10,7 +10,7 @@
  * ya visitó el sitio seguirá viendo los archivos viejos guardados.
  */
 
-const VERSION = 'v13';
+const VERSION = 'v14';
 const CACHE_SITIO = `innova-sitio-${VERSION}`;
 const CACHE_FUENTES = `innova-fuentes-${VERSION}`;
 
@@ -23,7 +23,7 @@ const ESENCIALES = [
   './js/escenario.js',
   './js/pantalla.js',
   './site.webmanifest',
-  './img/3d/tienda.webp',
+  './img/portada/panel-960.webp',
   './img/robot/base.webp',
   './img/icon-app-192.png',
   './img/icon-app-512.png',

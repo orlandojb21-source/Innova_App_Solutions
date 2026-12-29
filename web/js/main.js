@@ -37,7 +37,7 @@
     });
 
     // Si la pantalla vuelve a tamaño de escritorio, el estado móvil deja de aplicar.
-    window.matchMedia('(min-width: 1081px)').addEventListener('change', (consulta) => {
+    window.matchMedia('(min-width: 861px)').addEventListener('change', (consulta) => {
       if (consulta.matches) cerrarMenu();
     });
   }
