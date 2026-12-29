@@ -835,14 +835,19 @@ a:hover { color: #8fe9f7; }
 }
 .oficina picture { flex: 1; min-width: 0; height: 100%; }
 .oficina picture img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 20%; }
-.oficina__video {
-  flex: none;
-  display: block;
-  width: auto;
-  height: 100%;
-  aspect-ratio: 9 / 16;
-  object-fit: cover;
+.oficina__pantalla { position: relative; flex: none; height: 100%; aspect-ratio: 9 / 16; }
+.oficina__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* Medido sobre la escena final del video, donde está el robot. */
+.oficina__gorro {
+  position: absolute;
+  left: 23.2%;
+  top: 45.8%;
+  width: 20.8%;
+  height: auto;
+  visibility: hidden;
+  transform: translateY(-70%) rotate(-8deg);
 }
+.oficina__gorro.esta-puesto { visibility: visible; transform: none; transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.6, 1); }
 /* A la izquierda: en la esquina derecha va el botón fijo de WhatsApp. */
 .oficina__pausa {
   position: absolute;
@@ -867,7 +872,7 @@ a:hover { color: #8fe9f7; }
   .video { padding-top: 72px; }
   .oficina { height: auto; }
   .oficina picture { display: none; }
-  .oficina__video { width: 100%; height: auto; }
+  .oficina__pantalla { width: 100%; height: auto; }
 }
 
 /* ---------- Sin movimiento, si la persona lo pidió en su equipo ---------- */

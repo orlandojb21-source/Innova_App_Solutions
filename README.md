@@ -164,6 +164,10 @@ WhatsApp, con la flecha para volver al inicio:
 | Navidad | 1 a 30 de diciembre | `navidad.webp` |
 | Resto del año | — | `base.webp` |
 
+En Navidad también lleva gorro en la oficina (`img/oficina-ancha-navidad.webp`) y en la escena
+final del video (`img/robot/gorro.webp`, puesto encima por `main.js`; si cambia el video, hay
+que ajustar ahí los segundos y en `styles.css` la posición).
+
 Para agregar una temporada: guarda la imagen ahí, de 795×840 px y con fondo
 transparente, y agrega una línea a la lista al inicio del archivo.
 

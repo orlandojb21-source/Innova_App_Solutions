@@ -104,6 +104,18 @@
       else reproducir();
     });
 
+    // El gorro de Navidad aparece con el robot: en la portada y al final (11,3 a 13,95 s).
+    const gorro = document.getElementById('video-gorro');
+    const ponerGorro = () => {
+      const segundo = video.currentTime;
+      gorro.classList.toggle('esta-puesto', !video.played.length || (segundo > 11.3 && segundo < 13.95));
+      if (!video.paused) requestAnimationFrame(ponerGorro);
+    };
+    if (gorro && !gorro.hidden) {
+      video.addEventListener('play', ponerGorro);
+      ponerGorro();
+    }
+
     new IntersectionObserver(([entrada]) => {
       if (!entrada.isIntersecting) video.pause();
       else if (!detenido) reproducir();
