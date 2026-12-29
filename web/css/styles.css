@@ -221,7 +221,9 @@ a:hover { color: #8fe9f7; }
   align-items: center;
   min-height: min(calc(100svh - 84px), 820px);
   padding-block: 48px 40px;
-  background: radial-gradient(56% 50% at 72% 50%, #14366b 0%, transparent 100%);
+  background:
+    radial-gradient(56% 50% at 74% 50%, rgba(36, 98, 200, 0.62), transparent),
+    radial-gradient(45% 45% at 8% 55%, rgba(28, 72, 150, 0.32), transparent);
 }
 .portada__contenido { display: grid; grid-template-columns: 9fr 11fr; align-items: center; gap: clamp(32px, 4.4vw, 64px); }
 .portada__titulo { font-size: clamp(38px, 5.4vw, 72px); line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
@@ -507,6 +509,42 @@ a:hover { color: #8fe9f7; }
 }
 @media (max-width: 480px) { .escenario { --encabezado: 72px; } }
 
+/* ---------- Fondo ----------
+   Cuadrícula fina que se desvanece y luces azules. Todo fijo y en CSS. */
+
+.portada, .seccion, .banda { position: relative; isolation: isolate; }
+.portada::before, .seccion::before, .banda::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(140, 180, 255, var(--trazo, 0.09)) 1px, transparent 1px) 50% 0 / 72px 72px,
+    linear-gradient(90deg, rgba(140, 180, 255, var(--trazo, 0.09)) 1px, transparent 1px) 50% 0 / 72px 72px;
+  -webkit-mask-image: radial-gradient(var(--luz), #000, transparent);
+  mask-image: radial-gradient(var(--luz), #000, transparent);
+  pointer-events: none;
+}
+.portada::before { --luz: 95% 50% at 60% 50%; --trazo: 0.17; }
+/* Las luces llegan a cero antes del borde: así no se nota dónde empieza cada sección. */
+.seccion { --luz: 75% 50% at 85% 50%; background: radial-gradient(65% 50% at 92% 50%, rgba(32, 84, 170, 0.36), transparent); }
+#servicios, #nosotros { --luz: 75% 50% at 15% 50%; background: radial-gradient(65% 50% at 6% 50%, rgba(32, 84, 170, 0.4), transparent); }
+.seccion.contenedor { background: none; }
+.seccion.contenedor::before { display: none; }
+.banda {
+  --luz: 60% 80% at 50% 0%;
+  border-block: 1px solid rgba(140, 180, 255, 0.14);
+  background: radial-gradient(70% 70% at 50% 0%, rgba(38, 98, 196, 0.32), transparent), linear-gradient(#0a1835, #060e20);
+}
+#demos { margin-top: 100px; padding-bottom: 90px; }
+#proceso { padding-bottom: 90px; }
+#contacto { margin-top: 100px; }
+.servicio, .paso, .compromisos { box-shadow: inset 0 0 0 1px rgba(140, 180, 255, 0.16); }
+@media (max-width: 820px) {
+  #demos, #contacto { margin-top: 72px; }
+  #demos, #proceso { padding-bottom: 64px; }
+}
+
 /* ---------- Secciones ---------- */
 
 .seccion { padding-block: 100px 0; }
@@ -656,7 +694,7 @@ a:hover { color: #8fe9f7; }
   gap: 28px;
   margin-top: 24px;
   padding: 32px 40px;
-  border: 1px solid var(--borde);
+  background: rgba(5, 11, 24, 0.45);
   border-radius: var(--radio);
 }
 .compromisos li { display: grid; align-content: start; gap: 12px; }
@@ -721,7 +759,7 @@ a:hover { color: #8fe9f7; }
   display: grid;
   gap: 40px;
   padding-block: 56px;
-  border-top: 1px solid var(--borde);
+  background: #03070f;
   color: var(--texto-suave);
   font-size: 15px;
 }
