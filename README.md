@@ -10,7 +10,7 @@ Innova App Solutions/
 │   ├── index.html          la página completa
 │   ├── privacidad.html     política de privacidad (enlazada en el pie)
 │   ├── css/styles.css      todos los estilos
-│   ├── js/main.js          menú móvil, galerías, video e instalación
+│   ├── js/main.js          menú móvil, galerías e instalación
 │   ├── js/escenario.js     el banner 3D y "Arma la tuya"
 │   ├── js/pantalla.js      lo que se ve en el teléfono de cada negocio
 │   ├── js/escena3d.js      el teléfono y los objetos en 3D
@@ -19,10 +19,9 @@ Innova App Solutions/
 │   ├── img/                logo, íconos e imagen para compartir
 │   │   ├── 3d/             el banner en imagen, para equipos sin 3D
 │   │   ├── portada/        el sistema que se ve en la laptop
-│   │   ├── proyectos/      cada proyecto con su sistema de fondo, con datos ficticios
+│   │   ├── proyectos/      la pantalla de cada proyecto en tres tamaños, con datos ficticios
 │   │   ├── robot/          el robot con cada disfraz
 │   │   └── demos/          capturas de los sistemas para clínicas
-│   ├── video/              el video corto
 │   ├── sw.js               permite instalarla y usarla sin internet
 │   ├── site.webmanifest    nombre e íconos de la aplicación instalada
 │   ├── robots.txt          permiso para que Google la indexe
@@ -138,7 +137,10 @@ y actualizar la etiqueta `og:image`.
 ## Orden de la página
 
 Portada, Proyectos, Sistemas para clínicas, Servicios, banner 3D ("Míralo en tu tipo de
-negocio"), Cómo trabajamos, Quiénes somos, Video, Contacto y pie.
+negocio"), Cómo trabajamos, Quiénes somos, Contacto y pie. El pie no enlaza al panel.
+
+Las capturas de `img/proyectos/` se guardan 7 días en el navegador: al cambiarlas hay que usar
+otro nombre de archivo.
 
 ---
 
@@ -174,14 +176,10 @@ WhatsApp, con la flecha para volver al inicio:
 | Navidad | 1 a 30 de diciembre | `navidad.webp` |
 | Resto del año | — | `base.webp` |
 
-En Navidad también lleva gorro en la oficina (`img/oficina-ancha-navidad.webp`) y en la escena
-final del video (`img/robot/gorro.webp`, puesto encima por `main.js`; si cambia el video, hay
-que ajustar ahí los segundos y en `styles.css` la posición).
-
 Para agregar una temporada: guarda la imagen ahí, de 795×840 px y con fondo
 transparente, y agrega una línea a la lista al inicio del archivo.
 
-Si cambias el css o el js, sube `VERSION` en `sw.js` y el `?v19` de los enlaces en `index.html` y
+Si cambias el css o el js, sube `VERSION` en `sw.js` y el `?v20` de los enlaces en `index.html` y
 `privacidad.html`; si no, algunos navegadores seguirán con el archivo viejo.
 
 Para ver un disfraz sin esperar la fecha: `innovaapps.app/?temporada=navidad`
